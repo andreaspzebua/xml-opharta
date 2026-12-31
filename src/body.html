@@ -40,10 +40,10 @@
 
   <section class="card" id="sec-data">
     <h2><span class="step">2</span> Isi Daftar Harta</h2>
-    <p class="sub">Pilih kelompok harta, lalu klik <b>Tambah harta</b>. Sudah punya file Excel/XML dari Coretax, atau Excel versi taxyapper yang sudah terisi? Gunakan <b>Impor file</b>.</p>
-    <div class="jenis" role="group" aria-label="Kelompok harta" id="tabs"></div>
-    <div class="kotak-excel" id="kotak-excel">
-      <p class="ke-head"><b>Lebih suka mengisi di Excel?</b> Unduh salah satu versi Excel di bawah, isi, lalu impor kembali di sini. Aplikasi membuat XML terpisah untuk setiap jenis harta yang terisi.</p>
+    <p class="sub">Pilih kelompok harta, lalu klik <b>Tambah harta</b>. Klik baris di tabel untuk mengubahnya, lalu pakai <b>Berikutnya</b> untuk pindah ke baris lain tanpa menutup formulir.</p>
+    <details class="kotak-excel" id="kotak-excel">
+      <summary><span class="ke-ik" aria-hidden="true">📊</span><span><b>Isi atau impor lewat Excel</b><small>Unduh Excel versi DJP atau versi taxyapper, isi, lalu impor kembali di sini. Klik untuk membuka.</small></span></summary>
+      <div class="ke-isi">
       <div class="ke-versi">
         <section>
           <h3>Excel versi DJP</h3>
@@ -67,11 +67,6 @@
           <label><input type="radio" name="tmode" value="replace" checked> Ganti data yang ada</label>
           <label><input type="radio" name="tmode" value="append"> Tambahkan ke data yang ada</label>
         </div>
-        <div class="log" id="tpl-log"></div>
-        <div class="toolbar" id="tpl-result" hidden>
-          <button class="btn koral" id="btn-tpl-zip">⬇ Unduh semua XML (.zip)</button>
-          <button class="btn" id="btn-tpl-review">Lihat ringkasan &amp; unduh per jenis</button>
-        </div>
       </div>
       <details class="ke-cara">
         <summary>Cara mengisi Excel versi taxyapper</summary>
@@ -84,13 +79,25 @@
           <li>Excel versi lama bisa diperbarui di tab <b>Update Template</b>.</li>
         </ul>
       </details>
+      </div>
+    </details>
+    <div class="ke-hasil">
+      <div class="log" id="tpl-log"></div>
+      <div class="toolbar" id="tpl-result" hidden>
+        <button class="btn koral" id="btn-tpl-zip">⬇ Unduh semua XML (.zip)</button>
+        <button class="btn" id="btn-tpl-review">Lihat ringkasan &amp; unduh per jenis</button>
+        <button class="btn" id="btn-tpl-clear" type="button">Sembunyikan pesan</button>
+      </div>
     </div>
-    <div id="cat-intro" class="intro"></div>
+    <div class="jenis" role="group" aria-label="Kelompok harta" id="tabs"></div>
+
+    <div id="fix-banner"></div>
     <div class="toolbar">
       <button class="btn primary" id="btn-add">＋ Tambah harta</button>
       <button class="btn" id="btn-import">📂 Impor file (Excel/XML)</button>
       <button class="btn" id="btn-paste">📋 Tempel dari Excel</button>
       <span class="grow"></span>
+      <label class="only-err" id="only-err-wrap" hidden><input type="checkbox" id="only-err"> Hanya yang perlu diperbaiki <span class="badge err" id="only-err-n"></span></label>
       <input type="search" id="q" placeholder="Cari di daftar…" style="max-width:220px">
       <button class="btn danger" id="btn-clear">Kosongkan</button>
     </div>
@@ -234,8 +241,11 @@
     <div class="dlg-h"><h3 id="form-title">Tambah harta</h3><button class="x" value="cancel" formnovalidate aria-label="Tutup">×</button></div>
     <div class="dlg-b"><div class="grid g2" id="form-fields"></div></div>
     <div class="dlg-f">
-      <button class="btn" value="cancel" formnovalidate>Batal</button>
+      <span class="nav-row" id="nav-row"><button class="btn sm" id="btn-prev" type="button" title="Baris sebelumnya (Alt+←)">‹ Sebelumnya</button><span class="small muted" id="nav-pos"></span><button class="btn sm" id="btn-next" type="button" title="Baris berikutnya (Alt+→)">Berikutnya ›</button></span>
+      <span class="grow"></span>
+      <button class="btn" value="cancel" formnovalidate>Tutup</button>
       <button class="btn" id="btn-save-more" type="button">Simpan & tambah lagi</button>
+      <button class="btn" id="btn-save-next" type="button">Simpan & berikutnya</button>
       <button class="btn primary" id="btn-save" type="button">Simpan</button>
     </div>
   </form>

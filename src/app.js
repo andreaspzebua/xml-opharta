@@ -672,6 +672,14 @@
       r[f.key] = prof[f.autofill] || "";
     });
   }
+  /* setelah impor: buka jenis harta pertama yang perlu diperbaiki (atau yang pertama diimpor), tampilkan tabelnya */
+  function focusAfterImport(results) {
+    const ids = [...new Set(results.map((r) => r.cat.id))];
+    const bad = ids.find((id) => catStatus(catById(id)).err);
+    state.active = bad || ids[0]; onlyErr = false; $("#q").value = ""; save(); renderAll();
+    const k = $("#kotak-excel"); if (k) k.open = false;
+    setTimeout(() => $("#tabs").scrollIntoView({ behavior: "smooth", block: "start" }), 60);
+  }
   function applyImport(results, mode, log) {
     const replaced = new Set(), noted = new Set();
     results.forEach((res) => {
@@ -743,15 +751,25 @@
     $("#tabs").innerHTML = CFG.categories.map((c) => {
       const n = state.data[c.id].length, st = n ? catStatus(c) : { err: 0 };
       const ket = (c.intro || "").split(/[.]/)[0].split(",").slice(0, 3).join(",");
-      return `<button type="button" class="cat" data-cat="${c.id}" aria-pressed="${c.id === state.active}"><b>${esc(c.label)}</b><span>${esc(ket)}</span><em class="${st.err ? "err" : ""}" aria-label="${n} harta${st.err ? `, ${st.err} salah` : ""}">${n}</em></button>`;
+      return `<button type="button" class="cat" data-cat="${c.id}" aria-pressed="${c.id === state.active}" title="${esc(c.intro || "")}"><b>${esc(c.label)}</b><span>${esc(ket)}</span><em aria-label="${n} harta">${n}</em>${st.err ? `<i class="cat-err" aria-label="${st.err} perlu diperbaiki">${st.err} perlu diperbaiki</i>` : ""}</button>`;
     }).join("");
-    $("#cat-intro").textContent = catById(state.active).intro || "";
   }
   function codeLabel(cat, code) { const c = cat.codes.find((x) => x.code === code); return c ? c.label : ""; }
+  let onlyErr = false;
+  /* baris yang tampil di tabel (mengikuti pencarian & filter), dipakai juga untuk tombol Berikutnya di formulir */
+  function visibleRows() {
+    const cat = catById(state.active), rows = state.data[cat.id];
+    const q = $("#q").value.trim().toLowerCase();
+    return rows.map((r, i) => [r, i]).filter(([r]) => (!q || Object.values(r).join(" ").toLowerCase().includes(q) || codeLabel(cat, r.Code).toLowerCase().includes(q)) && (!onlyErr || Object.keys(validateRow(cat, r).errors).length));
+  }
   function renderTable() {
     const cat = catById(state.active), rows = state.data[cat.id];
     const q = $("#q").value.trim().toLowerCase();
-    const shown = rows.map((r, i) => [r, i]).filter(([r]) => !q || Object.values(r).join(" ").toLowerCase().includes(q) || codeLabel(cat, r.Code).toLowerCase().includes(q));
+    const nErr = rows.filter((r) => Object.keys(validateRow(cat, r).errors).length).length;
+    if (!nErr) onlyErr = false;
+    $("#only-err").checked = onlyErr; $("#only-err-wrap").hidden = !nErr; $("#only-err-n").textContent = nErr;
+    $("#fix-banner").innerHTML = nErr ? `<div class="alert warn fixbar"><span><b>${nErr} baris ${esc(cat.label)}</b> perlu diperbaiki (ditandai merah).</span><button class="btn sm primary" data-act="fix">Perbaiki satu per satu</button></div>` : "";
+    const shown = visibleRows();
     const dispF = (cat.display || []).map((k) => cat.fields.find((f) => f.key === k)).filter(Boolean);
     const valF = cat.fields.find((f) => f.key === cat.valueKey);
     if (!rows.length) {
@@ -764,7 +782,7 @@
           const st = ne ? `<span class="st err" title="${tip}">${ne} kesalahan</span>` : nw ? `<span class="st warn" title="${tip}">Periksa</span>` : `<span class="st ok">OK</span>`;
           return `<tr class="${ne ? "rowerr" : ""}" data-i="${i}"><td>${i + 1}</td><td><span class="chip">${esc(r.Code)}</span> ${esc(codeLabel(cat, r.Code))}</td>${dispF.map((f) => `<td>${esc(r[f.key])}</td>`).join("")}<td>${esc(r.Year)}</td><td class="num">${rupiah(r[cat.valueKey])}</td><td>${st}</td>
             <td style="white-space:nowrap"><button class="btn sm" data-act="edit" data-i="${i}">Ubah</button> <button class="btn sm" data-act="dup" data-i="${i}" title="Salin baris">⧉</button> <button class="btn sm danger" data-act="del" data-i="${i}" title="Hapus">🗑</button></td></tr>`;
-        }).join("")}</tbody></table>${q && !shown.length ? `<div class="empty">Tidak ada yang cocok dengan "${esc(q)}".</div>` : ""}`;
+        }).join("")}</tbody></table>${!shown.length ? `<div class="empty">${q ? `Tidak ada yang cocok dengan "${esc(q)}".` : "Semua baris sudah benar."}</div>` : ""}`;
     }
     const total = rows.reduce((a, r) => a + (+r[cat.valueKey] || 0), 0);
     $("#cat-total").innerHTML = rows.length ? `${rows.length} harta · Total ${esc(valF ? valF.label.replace(/\s*\(Rp\)/, "") : "nilai")}: <b>Rp ${rupiah(total)}</b>` : "";
@@ -799,7 +817,7 @@
   }
   function showView(v, opts = {}) {
     if (v === "keamanan") { showView("panduan", { noScroll: true }); const d = $("#keamanan"); d.open = true; setTimeout(() => d.scrollIntoView({ block: "start" }), 50); return; }
-    if (v === "excel") { showView("generator", { noScroll: true }); setTimeout(() => $("#kotak-excel").scrollIntoView({ behavior: "smooth", block: "start" }), 50); return; }
+    if (v === "excel") { showView("generator", { noScroll: true }); $("#kotak-excel").open = true; setTimeout(() => $("#kotak-excel").scrollIntoView({ behavior: "smooth", block: "start" }), 50); return; }
     if (!VIEWS.includes(v)) v = "generator";
     document.querySelectorAll("[data-v]").forEach((el) => (el.hidden = el.id !== "v-" + v));
     document.querySelectorAll("#mainnav [data-view]").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.view === v)));
@@ -846,6 +864,12 @@
     applyAutofill(cat, row);
     $("#form-title").textContent = (index != null ? "Ubah " : "Tambah ") + cat.label.toLowerCase() + (index != null ? ` (baris ${index + 1})` : "");
     $("#btn-save-more").style.display = index != null ? "none" : "";
+    const order = visibleRows().map(([, i]) => i), pos = index != null ? order.indexOf(index) : -1;
+    editing.order = order; editing.orig = index != null ? JSON.stringify(state.data[catId][index]) : null;
+    $("#nav-row").hidden = index == null || order.length < 2 && pos >= 0;
+    $("#btn-save-next").style.display = index != null && pos >= 0 && pos < order.length - 1 ? "" : "none";
+    $("#btn-prev").disabled = pos <= 0; $("#btn-next").disabled = pos < 0 || pos >= order.length - 1;
+    $("#nav-pos").textContent = pos >= 0 ? `${pos + 1} dari ${order.length}${onlyErr ? " (perlu diperbaiki)" : ""}` : "";
     $("#form-fields").innerHTML = cat.fields.map((f) => {
       const wide = ["code", "remarks"].includes(f.type) || (f.type === "text" && /Location|Additional/.test(f.key));
       return `<div style="${wide ? "grid-column:1/-1" : ""}"><label class="f" for="f-${f.key}">${esc(f.label)} ${f.required ? '<span class="req">*</span>' : ""}${f.type === "tin" ? `<span class="counter" id="cnt-${f.key}"></span>` : ""}</label>${fieldInput(f, cat, row[f.key])}${f.help ? `<div class="help">${esc(f.help)}</div>` : ""}<div id="msg-${f.key}"></div></div>`;
@@ -868,7 +892,8 @@
     if (index != null) cat.fields.forEach((f) => touched.add(f.key));
     showFormMsgs(cat, row, false);
     $("#dlg-form").showModal();
-    $("#f-Code")?.focus();
+    const firstErr = index != null ? Object.keys(validateRow(cat, row).errors)[0] : null;
+    (firstErr && $("#f-" + firstErr) || $("#f-Code"))?.focus();
   }
   function applyAutofill(cat, row, force) {
     cat.fields.forEach((f) => {
@@ -894,6 +919,25 @@
       $("#f-" + f.key)?.classList.toggle("invalid", !!e);
     });
     return v;
+  }
+  /* pindah baris di formulir: simpan dulu bila ada perubahan */
+  function navForm(step, mustSave) {
+    const cat = catById(editing.catId), order = editing.order || [], pos = order.indexOf(editing.index);
+    const r = readForm(cat), cur = state.data[cat.id][editing.index];
+    const changed = cat.fields.some((f) => String(r[f.key] ?? "") !== String(cur[f.key] ?? ""));
+    if (changed || mustSave) {
+      const v = showFormMsgs(cat, r, true);
+      if (Object.keys(v.errors).length) { const k = Object.keys(v.errors)[0]; $("#f-" + k)?.focus(); toast("Perbaiki isian bertanda merah dulu, atau klik Tutup untuk membatalkan perubahan."); return; }
+      r._id = cur._id; state.data[cat.id][editing.index] = r; save(); renderAll();
+    }
+    // urutan baru (baris yang sudah benar bisa hilang dari filter "perlu diperbaiki")
+    const fresh = visibleRows().map(([, i]) => i);
+    let target;
+    if (step > 0) target = fresh.find((i) => order.indexOf(i) > pos) ?? order.slice(pos + 1).find((i) => fresh.includes(i));
+    else target = [...fresh].reverse().find((i) => order.indexOf(i) > -1 && order.indexOf(i) < pos);
+    if (target == null) { $("#dlg-form").close(); toast(changed ? "Tersimpan. Ini baris terakhir." : "Ini baris terakhir."); return; }
+    if (changed) toast("Tersimpan.");
+    openForm(cat.id, target);
   }
   function saveForm(more) {
     const cat = catById(editing.catId); const r = readForm(cat);
@@ -951,7 +995,7 @@
     $("#p-tin").addEventListener("input", (e) => { e.target.value = digits(e.target.value).slice(0, 16); state.profile.tin = e.target.value; save(); renderProfile(); renderTabs(); renderTable(); renderSummary(); });
     $("#p-year").addEventListener("input", (e) => { e.target.value = digits(e.target.value).slice(0, 4); state.profile.year = e.target.value; save(); renderProfile(); renderTabs(); renderTable(); renderSummary(); });
     $("#p-name").addEventListener("input", (e) => { state.profile.name = e.target.value; save(); });
-    $("#tabs").addEventListener("click", (e) => { const b = e.target.closest("[data-cat]"); if (!b) return; state.active = b.dataset.cat; $("#q").value = ""; save(); renderTabs(); renderTable(); });
+    $("#tabs").addEventListener("click", (e) => { const b = e.target.closest("[data-cat]"); if (!b) return; state.active = b.dataset.cat; $("#q").value = ""; onlyErr = false; save(); renderTabs(); renderTable(); });
     $("#q").addEventListener("input", renderTable);
     $("#btn-add").onclick = () => openForm(state.active, null);
     $("#table").addEventListener("click", async (e) => {
@@ -971,6 +1015,12 @@
     };
     $("#btn-save").onclick = () => saveForm(false);
     $("#btn-save-more").onclick = () => saveForm(true);
+    $("#btn-save-next").onclick = () => navForm(1, true);
+    $("#btn-next").onclick = () => navForm(1, false);
+    $("#btn-prev").onclick = () => navForm(-1, false);
+    $("#form").addEventListener("keydown", (e) => { if (e.altKey && (e.key === "ArrowRight" || e.key === "ArrowLeft") && editing.index != null) { e.preventDefault(); navForm(e.key === "ArrowRight" ? 1 : -1, false); } });
+    $("#fix-banner").addEventListener("click", (e) => { if (!e.target.closest("[data-act=fix]")) return; onlyErr = true; renderTable(); const f = visibleRows()[0]; if (f) openForm(state.active, f[1]); });
+    $("#only-err").onchange = (e) => { onlyErr = e.target.checked; renderTable(); };
     $("#form").addEventListener("keydown", (e) => { if (e.key === "Enter" && e.target.tagName === "INPUT") { e.preventDefault(); saveForm(false); } });
 
     // impor
@@ -1015,6 +1065,7 @@
     };
     $("#summary").addEventListener("click", sumClick);
     $("#btn-tpl-zip").onclick = () => $("#btn-zip").onclick();
+    $("#btn-tpl-clear").onclick = () => { $("#tpl-log").innerHTML = ""; $("#tpl-result").hidden = true; };
     $("#btn-tpl-review").onclick = () => $("#sec-out").scrollIntoView({ behavior: "smooth" });
     $("#btn-zip").onclick = () => {
       const cats = CFG.categories.filter((c) => state.data[c.id].length);
@@ -1064,7 +1115,7 @@
       try { all.push(...(await importFile(f, catById($("#icat").value)))); }
       catch (err) { log("err", `✖ ${esc(f.name)}: ${esc(err.message || err)}`); }
     }
-    if (all.length) applyImport(all, mode, log);
+    if (all.length) { applyImport(all, mode, log); focusAfterImport(all); }
   }
   const tplName = (src) => `Excel versi taxyapper v${TPL_VERSI} - Daftar Harta - ${src.profile.tin || "NPWP"} - ${src.profile.year || "tahun"}.xlsx`;
   const UPD = [];
@@ -1102,6 +1153,7 @@
     }
     if (!all.length) { $("#tpl-result").hidden = true; return; }
     applyImport(all, mode, log);
+    focusAfterImport(all);
     const oldV = all.find((r) => r.tplVersi && r.tplVersi !== TPL_VERSI);
     if (oldV) log("warn", `File ini Excel versi taxyapper ${esc(tplLabel(oldV.tplVersi))}. Datanya tetap terbaca. Untuk versi terbaru (v${TPL_VERSI}), buka tab <b>Update Template</b>.`);
     const cats = [...new Set(all.map((r) => r.cat))];
