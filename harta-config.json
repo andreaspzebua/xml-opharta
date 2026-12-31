@@ -1,0 +1,2080 @@
+{
+ "versi": "Template Coretax Lampiran SPT OP - Daftar Harta (06-03-2026) + format ekspor tabel Coretax",
+ "remarks": [
+  {
+   "code": "",
+   "label": "Bukan harta PPS (kosongkan)"
+  },
+  {
+   "code": "01",
+   "label": "01 – Harta PPS"
+  },
+  {
+   "code": "02",
+   "label": "02 – Harta Investasi PPS"
+  }
+ ],
+ "categories": [
+  {
+   "id": "kas",
+   "label": "Kas & Setara Kas",
+   "short": "Kas",
+   "icon": "💰",
+   "intro": "Uang tunai, tabungan, giro, deposito, e-wallet, dan sejenisnya. Isi saldo per 31 Desember tahun pajak.",
+   "root": "CashAndCashEquivalentBulk",
+   "list": "CashAndCashEquivalentList",
+   "fileName": "PIT L1 Harta Kas Setara Kas",
+   "display": [
+    "BankName",
+    "AccountNumber"
+   ],
+   "valueKey": "Balance",
+   "codes": [
+    {
+     "code": "0101",
+     "label": "Uang Tunai/Bank Note/Koin"
+    },
+    {
+     "code": "0102",
+     "label": "Tabungan (Bank/Lembaga Keuangan)"
+    },
+    {
+     "code": "0103",
+     "label": "Giro"
+    },
+    {
+     "code": "0104",
+     "label": "Deposito"
+    },
+    {
+     "code": "0105",
+     "label": "Uang elektronik"
+    },
+    {
+     "code": "0106",
+     "label": "Cek"
+    },
+    {
+     "code": "0107",
+     "label": "Wessel"
+    },
+    {
+     "code": "0108",
+     "label": "Commercial Paper"
+    },
+    {
+     "code": "0109",
+     "label": "Setara Kas Lainnya"
+    }
+   ],
+   "fields": [
+    {
+     "key": "Code",
+     "excel": "KODE*",
+     "aliases": [
+      "Kode",
+      "Kode Harta"
+     ],
+     "type": "code",
+     "required": true,
+     "label": "Jenis harta"
+    },
+    {
+     "key": "AccountNumber",
+     "excel": "NOMOR AKUN*",
+     "aliases": [
+      "Nomor Rekening",
+      "No Rekening",
+      "Nomor Akun/Rekening",
+      "No. Rekening",
+      "Nomor Rekening/Akun"
+     ],
+     "type": "text",
+     "required": true,
+     "label": "Nomor rekening / akun",
+     "help": "Nomor rekening bank, nomor bilyet deposito, atau nomor akun e-wallet. Untuk uang tunai, isi misalnya: TUNAI.",
+     "example": "1234567890"
+    },
+    {
+     "key": "AccountOnBehalfOf",
+     "excel": "ATAS NAMA*",
+     "aliases": [
+      "Nama Pemilik Rekening",
+      "Atas Nama Rekening"
+     ],
+     "type": "text",
+     "required": true,
+     "label": "Atas nama",
+     "help": "Nama pemilik rekening sesuai buku tabungan.",
+     "example": "BUDI SANTOSO",
+     "autofill": "name"
+    },
+    {
+     "key": "BankName",
+     "excel": "NAMA BANK/ INSTITUSI*",
+     "aliases": [
+      "Nama Bank",
+      "Bank",
+      "Institusi",
+      "Nama Bank/Institusi",
+      "Nama Institusi"
+     ],
+     "type": "text",
+     "required": true,
+     "label": "Nama bank / institusi",
+     "example": "BANK MANDIRI"
+    },
+    {
+     "key": "Country",
+     "excel": "LOKASI HARTA*",
+     "aliases": [
+      "Negara",
+      "Lokasi"
+     ],
+     "type": "country",
+     "required": true,
+     "label": "Negara lokasi harta",
+     "default": "Indonesia"
+    },
+    {
+     "key": "Year",
+     "excel": "TAHUN PEROLEHAN*",
+     "aliases": [
+      "Tahun"
+     ],
+     "type": "year",
+     "required": true,
+     "label": "Tahun perolehan",
+     "help": "Tahun rekening dibuka / harta diperoleh."
+    },
+    {
+     "key": "Balance",
+     "excel": "SALDO*",
+     "aliases": [
+      "Nilai",
+      "Saldo per 31 Desember",
+      "Nilai Saat Ini",
+      "Jumlah"
+     ],
+     "type": "money",
+     "required": true,
+     "label": "Saldo per 31 Desember (Rp)",
+     "help": "Untuk rekening valuta asing, konversikan ke rupiah dengan kurs per 31 Desember."
+    },
+    {
+     "key": "Remarks",
+     "excel": "KETERANGAN",
+     "aliases": [
+      "Remarks"
+     ],
+     "type": "remarks",
+     "omitIfEmpty": true,
+     "label": "Keterangan PPS"
+    }
+   ]
+  },
+  {
+   "id": "piutang",
+   "label": "Piutang",
+   "short": "Piutang",
+   "icon": "🤝",
+   "intro": "Uang yang Anda pinjamkan ke orang/pihak lain dan belum dikembalikan per 31 Desember.",
+   "root": "AccountReceivablesBulk",
+   "list": "AccountReceivablesList",
+   "fileName": "PIT L1 Harta Piutang",
+   "display": [
+    "RecipientOfReceivable",
+    "TinNikRecipient"
+   ],
+   "valueKey": "CurrentBalance",
+   "codes": [
+    {
+     "code": "0201",
+     "label": "Piutang Usaha"
+    },
+    {
+     "code": "0202",
+     "label": "Piutang Afiliasi"
+    },
+    {
+     "code": "0209",
+     "label": "Piutang Lainnya"
+    }
+   ],
+   "fields": [
+    {
+     "key": "Code",
+     "excel": "Kode Harta",
+     "aliases": [
+      "Kode"
+     ],
+     "type": "code",
+     "required": true,
+     "label": "Jenis piutang"
+    },
+    {
+     "key": "Country",
+     "excel": "Negara Lokasi",
+     "aliases": [
+      "Lokasi Harta",
+      "Negara",
+      "Lokasi"
+     ],
+     "type": "country",
+     "required": true,
+     "label": "Negara lokasi peminjam",
+     "default": "Indonesia"
+    },
+    {
+     "key": "TinNikRecipient",
+     "excel": "Nomor Identitas",
+     "aliases": [
+      "NIK/NPWP Peminjam",
+      "TIN",
+      "NIK/NPWP",
+      "NPWP/NIK",
+      "NIK/NPWP Penerima",
+      "NIK/NPWP/TIN",
+      "Nomor Identitas Penerima"
+     ],
+     "type": "tin",
+     "soft": true,
+     "required": true,
+     "label": "NIK/NPWP peminjam",
+     "help": "NIK/NPWP 16 digit pihak yang berutang kepada Anda. Bila di luar negeri, isi TIN negara tersebut."
+    },
+    {
+     "key": "RecipientOfReceivable",
+     "excel": "Nama Penerima Piutang",
+     "aliases": [
+      "Nama Penerima",
+      "Nama Peminjam",
+      "Nama Debitur",
+      "Nama"
+     ],
+     "type": "text",
+     "required": true,
+     "label": "Nama peminjam",
+     "help": "Nama orang/badan yang meminjam uang dari Anda."
+    },
+    {
+     "key": "ReceivableValue",
+     "excel": "Nilai Piutang",
+     "aliases": [
+      "Nilai Piutang Awal",
+      "Jumlah Piutang",
+      "Nilai Awal"
+     ],
+     "type": "money",
+     "required": true,
+     "label": "Nilai piutang awal (Rp)",
+     "help": "Jumlah uang saat dipinjamkan."
+    },
+    {
+     "key": "Year",
+     "excel": "Tahun",
+     "aliases": [
+      "Tahun Perolehan",
+      "Tahun Pemberian",
+      "Tahun Piutang"
+     ],
+     "type": "year",
+     "required": true,
+     "label": "Tahun piutang diberikan"
+    },
+    {
+     "key": "CurrentBalance",
+     "excel": "Saldo Piutang",
+     "aliases": [
+      "Nilai Saat Ini",
+      "Saldo",
+      "Saldo Saat Ini",
+      "Sisa Piutang"
+     ],
+     "type": "money",
+     "required": true,
+     "label": "Sisa piutang per 31 Desember (Rp)"
+    },
+    {
+     "key": "Remarks",
+     "excel": "Keterangan",
+     "aliases": [
+      "Remarks"
+     ],
+     "type": "remarks",
+     "omitIfEmpty": true,
+     "label": "Keterangan PPS"
+    }
+   ]
+  },
+  {
+   "id": "investasi",
+   "label": "Investasi / Surat Berharga",
+   "short": "Investasi",
+   "icon": "📈",
+   "intro": "Saham, obligasi, SBN, reksa dana, asuransi, unit link, kripto, dan investasi lainnya.",
+   "root": "InvesmentSecuritiesBulk",
+   "list": "InvesmentSecuritiesList",
+   "fileName": "PIT L1 Harta Investasi",
+   "display": [
+    "BankName",
+    "AccountNumber"
+   ],
+   "valueKey": "CurrentBalance",
+   "codes": [
+    {
+     "code": "0301",
+     "label": "Saham yang dibeli untuk dijual kembali"
+    },
+    {
+     "code": "0302",
+     "label": "Saham non bursa"
+    },
+    {
+     "code": "0303",
+     "label": "Saham bursa"
+    },
+    {
+     "code": "0304",
+     "label": "Obligasi perusahaan"
+    },
+    {
+     "code": "0305",
+     "label": "Obligasi pemerintah Indonesia (ORI, SBSN, dll)"
+    },
+    {
+     "code": "0306",
+     "label": "Surat Utang lainnya"
+    },
+    {
+     "code": "0307",
+     "label": "Kontrak Investasi Kolektif (KIK) termasuk Reksadana"
+    },
+    {
+     "code": "0308",
+     "label": "Instrumen derivatif (right, waran, kontrak berjangka, opsi, dll)"
+    },
+    {
+     "code": "0309",
+     "label": "Penyertaan modal non-saham (CV, Firma, dan sejenisnya)"
+    },
+    {
+     "code": "0310",
+     "label": "Asuransi"
+    },
+    {
+     "code": "0311",
+     "label": "Unit Link di Asuransi"
+    },
+    {
+     "code": "0399",
+     "label": "Investasi lainnya (Cryptocurrency, Trust Fund, dll)"
+    }
+   ],
+   "fields": [
+    {
+     "key": "Code",
+     "excel": "Kode *",
+     "aliases": [
+      "Kode Harta"
+     ],
+     "type": "code",
+     "required": true,
+     "label": "Jenis investasi"
+    },
+    {
+     "key": "Country",
+     "excel": "Lokasi Harta *",
+     "aliases": [
+      "Negara",
+      "Negara Lokasi",
+      "Lokasi"
+     ],
+     "type": "country",
+     "required": true,
+     "label": "Negara lokasi harta",
+     "default": "Indonesia"
+    },
+    {
+     "key": "BankTIN",
+     "excel": "Nomor Identitas *",
+     "aliases": [
+      "NPWP Institusi",
+      "TIN Recipient",
+      "TINRecipient",
+      "NPWP/TIN",
+      "NPWP",
+      "NIK/NPWP",
+      "NPWP/NIK",
+      "Nomor Identitas Penerima Investasi"
+     ],
+     "type": "tin",
+     "soft": true,
+     "required": true,
+     "label": "NPWP bank / institusi / penerbit",
+     "help": "NPWP 16 digit perusahaan sekuritas, manajer investasi, asuransi, atau penerbit. Bila di luar negeri, isi TIN-nya."
+    },
+    {
+     "key": "BankName",
+     "excel": "Nama Bank/Institusi/Penerima Investasi *",
+     "aliases": [
+      "Nama Bank/Institusi",
+      "Nama Institusi",
+      "NameRecipient",
+      "Nama Penerima Investasi",
+      "Nama Bank/Institusi/Penerbit"
+     ],
+     "type": "text",
+     "required": true,
+     "label": "Nama bank / institusi / penerbit",
+     "example": "PT ABC SEKURITAS"
+    },
+    {
+     "key": "AccountNumber",
+     "excel": "Bukti Kepemilikan/Nomor Akun *",
+     "aliases": [
+      "Nomor Akun",
+      "Nomor Polis",
+      "SID",
+      "Bukti Kepemilikan",
+      "Nomor Rekening"
+     ],
+     "type": "text",
+     "required": true,
+     "label": "Nomor akun / polis / bukti kepemilikan",
+     "example": "SID / nomor polis / nomor rekening efek"
+    },
+    {
+     "key": "CostOfAcquisition",
+     "excel": "Biaya Perolehan *",
+     "aliases": [
+      "Harga Perolehan"
+     ],
+     "type": "money",
+     "required": true,
+     "label": "Biaya perolehan (Rp)",
+     "help": "Total uang yang Anda keluarkan untuk memperoleh investasi ini."
+    },
+    {
+     "key": "Year",
+     "excel": "Tahun Perolehan *",
+     "aliases": [
+      "Tahun"
+     ],
+     "type": "year",
+     "required": true,
+     "label": "Tahun perolehan"
+    },
+    {
+     "key": "CurrentBalance",
+     "excel": "Nilai Saat Ini *",
+     "aliases": [
+      "Saldo",
+      "Nilai Pasar",
+      "Nilai per 31 Desember"
+     ],
+     "type": "money",
+     "required": true,
+     "label": "Nilai per 31 Desember (Rp)",
+     "help": "Nilai investasi per 31 Desember tahun pajak."
+    },
+    {
+     "key": "Remarks",
+     "excel": "Keterangan",
+     "aliases": [
+      "Remarks"
+     ],
+     "type": "remarks",
+     "omitIfEmpty": true,
+     "label": "Keterangan PPS"
+    }
+   ]
+  },
+  {
+   "id": "bergerak",
+   "label": "Harta Bergerak",
+   "short": "Bergerak",
+   "icon": "🚗",
+   "intro": "Kendaraan (sepeda, motor, mobil), kapal, pesawat, mesin, dan harta bergerak lainnya.",
+   "root": "MovableAssetsBulk",
+   "list": "MovableAssetsList",
+   "fileName": "PIT L1 Harta Bergerak",
+   "display": [
+    "AssetModel",
+    "PoliceRegistrationNumber"
+   ],
+   "valueKey": "FairMarketValue",
+   "codes": [
+    {
+     "code": "0401",
+     "label": "Sepeda"
+    },
+    {
+     "code": "0402",
+     "label": "Sepeda Motor"
+    },
+    {
+     "code": "0403",
+     "label": "Mobil Penumpang"
+    },
+    {
+     "code": "0404",
+     "label": "Bis"
+    },
+    {
+     "code": "0405",
+     "label": "Kendaraan Angkutan Jalan"
+    },
+    {
+     "code": "0406",
+     "label": "Kendaraan Tujuan Khusus"
+    },
+    {
+     "code": "0407",
+     "label": "Kereta"
+    },
+    {
+     "code": "0408",
+     "label": "Pesawat Terbang"
+    },
+    {
+     "code": "0409",
+     "label": "Kapal"
+    },
+    {
+     "code": "0410",
+     "label": "Mesin"
+    },
+    {
+     "code": "0411",
+     "label": "Gerobak"
+    },
+    {
+     "code": "0412",
+     "label": "Kapal Pesiar"
+    },
+    {
+     "code": "0499",
+     "label": "Harta bergerak lainnya"
+    }
+   ],
+   "fields": [
+    {
+     "key": "Code",
+     "excel": "Kode *",
+     "aliases": [
+      "Kode Harta"
+     ],
+     "type": "code",
+     "required": true,
+     "label": "Jenis harta"
+    },
+    {
+     "key": "AssetModel",
+     "excel": "Merk/Model *",
+     "aliases": [
+      "Merek/Model",
+      "Merk",
+      "Model",
+      "Tipe",
+      "Merek",
+      "Merk/Tipe"
+     ],
+     "type": "text",
+     "required": true,
+     "label": "Merek / model",
+     "example": "TOYOTA AVANZA 1.3 G"
+    },
+    {
+     "key": "PoliceRegistrationNumber",
+     "excel": "Nomor Polisi/Registrasi *",
+     "aliases": [
+      "Nomor Polisi",
+      "Nopol",
+      "Nomor Registrasi",
+      "No. Polisi/Registrasi",
+      "Nomor Polisi/Nomor Registrasi"
+     ],
+     "type": "text",
+     "required": true,
+     "label": "Nomor polisi / registrasi",
+     "help": "Untuk harta tanpa nomor polisi (mis. sepeda, mesin), isi nomor seri/registrasi atau tanda -.",
+     "example": "B 1234 XYZ"
+    },
+    {
+     "key": "OwnershipType",
+     "excel": "Kepemilikan*",
+     "aliases": [
+      "Kepemilikan",
+      "Jenis Kepemilikan"
+     ],
+     "type": "select",
+     "required": true,
+     "label": "Atas nama siapa?",
+     "default": "TAXPAYER",
+     "options": [
+      {
+       "code": "TAXPAYER",
+       "label": "Atas nama sendiri"
+      },
+      {
+       "code": "OTHER",
+       "label": "Atas nama pihak lain"
+      }
+     ]
+    },
+    {
+     "key": "OwnershipTIN",
+     "excel": "NPWP Pemilik*",
+     "aliases": [
+      "NPWP Pemilik",
+      "NIK Pemilik",
+      "NIK/NPWP Pemilik",
+      "NPWP/NIK Pemilik",
+      "Nomor Identitas Pemilik"
+     ],
+     "type": "tin",
+     "soft": true,
+     "required": true,
+     "label": "NIK/NPWP pemilik (sesuai BPKB/STNK)",
+     "autofill": "tin",
+     "autofillWhen": {
+      "field": "OwnershipType",
+      "equals": "TAXPAYER"
+     }
+    },
+    {
+     "key": "OwnershipName",
+     "excel": "Nama Pemilik *",
+     "aliases": [
+      "Nama Pemotong Pajak",
+      "Nama Pemilik"
+     ],
+     "type": "text",
+     "required": true,
+     "label": "Nama pemilik (sesuai BPKB/STNK)",
+     "autofill": "name",
+     "autofillWhen": {
+      "field": "OwnershipType",
+      "equals": "TAXPAYER"
+     }
+    },
+    {
+     "key": "Year",
+     "excel": "Tahun Perolehan *",
+     "aliases": [
+      "Tahun"
+     ],
+     "type": "year",
+     "required": true,
+     "label": "Tahun perolehan"
+    },
+    {
+     "key": "CostOfAcquisition",
+     "excel": "Biaya Perolehan *",
+     "aliases": [
+      "Harga Perolehan"
+     ],
+     "type": "money",
+     "required": true,
+     "label": "Harga perolehan (Rp)",
+     "help": "Harga beli saat memperoleh harta."
+    },
+    {
+     "key": "FairMarketValue",
+     "excel": "Nilai Saat Ini *",
+     "aliases": [
+      "Nilai Pasar"
+     ],
+     "type": "money",
+     "required": true,
+     "label": "Nilai saat ini per 31 Desember (Rp)"
+    },
+    {
+     "key": "Remarks",
+     "excel": "Keterangan",
+     "aliases": [
+      "Remarks"
+     ],
+     "type": "remarks",
+     "omitIfEmpty": true,
+     "label": "Keterangan PPS"
+    }
+   ]
+  },
+  {
+   "id": "tidakbergerak",
+   "label": "Harta Tidak Bergerak",
+   "short": "Tidak Bergerak",
+   "icon": "🏠",
+   "intro": "Tanah, rumah, apartemen, ruko, lahan usaha, bangunan yang disewakan, dan sejenisnya.",
+   "root": "NonMovableAssetsBulk",
+   "list": "NonMovableAssetsList",
+   "fileName": "PIT L1 Harta Tidak Bergerak",
+   "display": [
+    "LocationOfAsset",
+    "CertificateNumber"
+   ],
+   "valueKey": "FairMarketValue",
+   "codes": [
+    {
+     "code": "0501",
+     "label": "Tanah Kosong"
+    },
+    {
+     "code": "0502",
+     "label": "Tanah dan/atau Bangunan untuk Tempat Tinggal"
+    },
+    {
+     "code": "0503",
+     "label": "Apartemen"
+    },
+    {
+     "code": "0504",
+     "label": "Kapal"
+    },
+    {
+     "code": "0505",
+     "label": "Tanah atau Lahan untuk Usaha (pertanian, perkebunan, perikanan darat, dll)"
+    },
+    {
+     "code": "0506",
+     "label": "Tanah dan/atau Bangunan untuk Usaha (toko, pabrik, gudang, dll)"
+    },
+    {
+     "code": "0507",
+     "label": "Tanah dan/atau Bangunan yang Disewakan"
+    },
+    {
+     "code": "0509",
+     "label": "Harta Tidak Bergerak Lainnya"
+    }
+   ],
+   "fields": [
+    {
+     "key": "Code",
+     "excel": "Kode *",
+     "aliases": [
+      "Kode Harta"
+     ],
+     "type": "code",
+     "required": true,
+     "label": "Jenis harta"
+    },
+    {
+     "key": "LocationOfAsset",
+     "excel": "Lokasi Harta *",
+     "aliases": [
+      "Alamat",
+      "Lokasi",
+      "Alamat Harta"
+     ],
+     "type": "text",
+     "required": true,
+     "label": "Alamat / lokasi harta",
+     "example": "Jl. Merdeka No. 10, Bandung"
+    },
+    {
+     "key": "PropertySizeLand",
+     "excel": "Ukuran Properti - Tanah *",
+     "aliases": [
+      "Luas Tanah",
+      "Ukuran Tanah"
+     ],
+     "type": "text",
+     "required": true,
+     "label": "Luas tanah",
+     "help": "Tulis angka beserta satuannya. Untuk apartemen tanpa tanah, isi 0.",
+     "example": "120 m2"
+    },
+    {
+     "key": "PropertySizeBuilding",
+     "excel": "Ukuran Properti - Bangunan *",
+     "aliases": [
+      "Luas Bangunan",
+      "Ukuran Bangunan"
+     ],
+     "type": "text",
+     "required": true,
+     "label": "Luas bangunan",
+     "help": "Untuk tanah kosong, isi 0.",
+     "example": "90 m2"
+    },
+    {
+     "key": "SourceOfOwnership",
+     "excel": "Sumber Kepemilikan *",
+     "aliases": [
+      "Asal Perolehan",
+      "Sumber Perolehan"
+     ],
+     "type": "select",
+     "required": true,
+     "label": "Asal perolehan",
+     "default": "Own Income",
+     "options": [
+      {
+       "code": "Own Income",
+       "label": "Hasil sendiri"
+      },
+      {
+       "code": "Debt",
+       "label": "Utang / kredit (KPR, dll)"
+      },
+      {
+       "code": "Inheritance",
+       "label": "Warisan"
+      },
+      {
+       "code": "Grant",
+       "label": "Hibah"
+      },
+      {
+       "code": "Gift",
+       "label": "Hadiah"
+      },
+      {
+       "code": "Other sources",
+       "label": "Sumber lainnya"
+      }
+     ]
+    },
+    {
+     "key": "CertificateNumber",
+     "excel": "Nomor Sertifikat *",
+     "aliases": [
+      "No Sertifikat",
+      "Sertifikat"
+     ],
+     "type": "text",
+     "required": true,
+     "label": "Nomor sertifikat / bukti kepemilikan",
+     "example": "SHM No. 1234"
+    },
+    {
+     "key": "Year",
+     "excel": "Tahun Perolehan *",
+     "aliases": [
+      "Tahun"
+     ],
+     "type": "year",
+     "required": true,
+     "label": "Tahun perolehan"
+    },
+    {
+     "key": "CostOfAcquisition",
+     "excel": "Biaya Perolehan *",
+     "aliases": [
+      "Harga Perolehan"
+     ],
+     "type": "money",
+     "required": true,
+     "label": "Harga perolehan (Rp)"
+    },
+    {
+     "key": "FairMarketValue",
+     "excel": "Nilai Saat Ini *",
+     "aliases": [
+      "Nilai Pasar"
+     ],
+     "type": "money",
+     "required": true,
+     "label": "Nilai saat ini per 31 Desember (Rp)",
+     "help": "Boleh diisi sama dengan harga perolehan, atau nilai pasar/NJOP."
+    },
+    {
+     "key": "Remarks",
+     "excel": "Keterangan",
+     "aliases": [
+      "Remarks"
+     ],
+     "type": "remarks",
+     "omitIfEmpty": true,
+     "label": "Keterangan PPS"
+    }
+   ]
+  },
+  {
+   "id": "lainnya",
+   "label": "Harta Lainnya",
+   "short": "Lainnya",
+   "icon": "💎",
+   "intro": "Harta tidak berwujud (paten, royalti, merek), emas, perhiasan, barang seni, elektronik, perabot, persediaan usaha, dll.",
+   "root": "OtherAssetsBulk",
+   "list": "OtherAssetsList",
+   "fileName": "PIT L1 Harta Lainnya",
+   "display": [
+    "AdditionalInformation",
+    "ProofOfOwnership"
+   ],
+   "valueKey": "FairMarketValue",
+   "codes": [
+    {
+     "code": "0601",
+     "label": "Paten",
+     "group": "Harta tidak berwujud"
+    },
+    {
+     "code": "0602",
+     "label": "Royalti",
+     "group": "Harta tidak berwujud"
+    },
+    {
+     "code": "0603",
+     "label": "Merek dagang",
+     "group": "Harta tidak berwujud"
+    },
+    {
+     "code": "0699",
+     "label": "Harta Tidak Berwujud Lainnya",
+     "group": "Harta tidak berwujud"
+    },
+    {
+     "code": "0701",
+     "label": "Emas Batangan",
+     "group": "Harta lainnya"
+    },
+    {
+     "code": "0702",
+     "label": "Emas Perhiasan",
+     "group": "Harta lainnya"
+    },
+    {
+     "code": "0703",
+     "label": "Batangan Non-Emas",
+     "group": "Harta lainnya"
+    },
+    {
+     "code": "0704",
+     "label": "Perhiasan Non-Emas",
+     "group": "Harta lainnya"
+    },
+    {
+     "code": "0705",
+     "label": "Permata (intan, berlian, batu mulia lainnya)",
+     "group": "Harta lainnya"
+    },
+    {
+     "code": "0706",
+     "label": "Barang-barang seni dan antik",
+     "group": "Harta lainnya"
+    },
+    {
+     "code": "0707",
+     "label": "Peralatan olahraga khusus",
+     "group": "Harta lainnya"
+    },
+    {
+     "code": "0708",
+     "label": "Peralatan elektronik",
+     "group": "Harta lainnya"
+    },
+    {
+     "code": "0709",
+     "label": "Perabot Rumah Tangga",
+     "group": "Harta lainnya"
+    },
+    {
+     "code": "0710",
+     "label": "Peralatan Kantor",
+     "group": "Harta lainnya"
+    },
+    {
+     "code": "0711",
+     "label": "Jet Ski",
+     "group": "Harta lainnya"
+    },
+    {
+     "code": "0712",
+     "label": "Persediaan usaha",
+     "group": "Harta lainnya"
+    },
+    {
+     "code": "0799",
+     "label": "Harta lainnya",
+     "group": "Harta lainnya"
+    }
+   ],
+   "fields": [
+    {
+     "key": "Code",
+     "excel": "Kode *",
+     "aliases": [
+      "Kode Harta"
+     ],
+     "type": "code",
+     "required": true,
+     "label": "Jenis harta"
+    },
+    {
+     "key": "Year",
+     "excel": "Tahun Perolehan *",
+     "aliases": [
+      "Tahun"
+     ],
+     "type": "year",
+     "required": true,
+     "label": "Tahun perolehan"
+    },
+    {
+     "key": "ProofOfOwnership",
+     "excel": "Bukti Kepemilikan/Nomor Akun *",
+     "aliases": [
+      "Bukti Kepemilikan",
+      "Nomor Akun",
+      "Nomor Bukti Kepemilikan"
+     ],
+     "type": "text",
+     "required": true,
+     "label": "Bukti kepemilikan / nomor akun",
+     "help": "Mis. nomor sertifikat emas, nomor nota/kuitansi pembelian. Bila tidak ada, isi tanda -.",
+     "example": "Nota No. 123/2024"
+    },
+    {
+     "key": "AdditionalInformation",
+     "excel": "Informasi Tambahan *",
+     "aliases": [
+      "Uraian",
+      "Keterangan Harta",
+      "Informasi"
+     ],
+     "type": "text",
+     "required": true,
+     "label": "Uraian / informasi tambahan",
+     "example": "Emas Antam 10 gram"
+    },
+    {
+     "key": "CostOfAcquisition",
+     "excel": "Biaya Perolehan *",
+     "aliases": [
+      "Harga Perolehan"
+     ],
+     "type": "money",
+     "required": true,
+     "label": "Harga perolehan (Rp)"
+    },
+    {
+     "key": "FairMarketValue",
+     "excel": "Nilai Saat Ini *",
+     "aliases": [
+      "Nilai Pasar"
+     ],
+     "type": "money",
+     "required": true,
+     "label": "Nilai saat ini per 31 Desember (Rp)"
+    },
+    {
+     "key": "Remarks",
+     "excel": "Keterangan",
+     "aliases": [
+      "Remarks"
+     ],
+     "type": "remarks",
+     "omitIfEmpty": true,
+     "label": "Keterangan PPS"
+    }
+   ]
+  }
+ ],
+ "countries": [
+  [
+   "IDN",
+   "Indonesia"
+  ],
+  [
+   "AFG",
+   "Afghanistan"
+  ],
+  [
+   "ALA",
+   "Aland Islands"
+  ],
+  [
+   "ALB",
+   "Albania"
+  ],
+  [
+   "DZA",
+   "Algeria"
+  ],
+  [
+   "AND",
+   "Andorra"
+  ],
+  [
+   "AGO",
+   "Angola"
+  ],
+  [
+   "AIA",
+   "Anguilla"
+  ],
+  [
+   "ATA",
+   "Antarctica"
+  ],
+  [
+   "ATG",
+   "Antigua and Barbuda"
+  ],
+  [
+   "ARG",
+   "Argentina"
+  ],
+  [
+   "ARM",
+   "Armenia"
+  ],
+  [
+   "ABW",
+   "Aruba"
+  ],
+  [
+   "AUS",
+   "Australia"
+  ],
+  [
+   "AUT",
+   "Austria"
+  ],
+  [
+   "AZE",
+   "Azerbaijan"
+  ],
+  [
+   "BHS",
+   "Bahamas"
+  ],
+  [
+   "BHR",
+   "Bahrain"
+  ],
+  [
+   "BGD",
+   "Bangladesh"
+  ],
+  [
+   "BRB",
+   "Barbados"
+  ],
+  [
+   "BLR",
+   "Belarus"
+  ],
+  [
+   "BEL",
+   "Belgium"
+  ],
+  [
+   "BLZ",
+   "Belize"
+  ],
+  [
+   "BEN",
+   "Benin"
+  ],
+  [
+   "BMU",
+   "Bermuda"
+  ],
+  [
+   "BTN",
+   "Bhutan"
+  ],
+  [
+   "BOL",
+   "Bolivia, Plurinational State of"
+  ],
+  [
+   "BES",
+   "Bonaire, Sint Eustatius and Saba"
+  ],
+  [
+   "BIH",
+   "Bosnia and Herzegovina"
+  ],
+  [
+   "BWA",
+   "Botswana"
+  ],
+  [
+   "BVT",
+   "Bouvet Island"
+  ],
+  [
+   "BRA",
+   "Brazil"
+  ],
+  [
+   "IOT",
+   "British Indian Ocean Territory"
+  ],
+  [
+   "BRN",
+   "Brunei Darussalam"
+  ],
+  [
+   "BGR",
+   "Bulgaria"
+  ],
+  [
+   "BFA",
+   "Burkina Faso"
+  ],
+  [
+   "BDI",
+   "Burundi"
+  ],
+  [
+   "CPV",
+   "Cabo Verde"
+  ],
+  [
+   "KHM",
+   "Cambodia"
+  ],
+  [
+   "CMR",
+   "Cameroon"
+  ],
+  [
+   "CAN",
+   "Canada"
+  ],
+  [
+   "CYM",
+   "Cayman Islands"
+  ],
+  [
+   "CAF",
+   "Central African Republic"
+  ],
+  [
+   "TCD",
+   "Chad"
+  ],
+  [
+   "CHL",
+   "Chile"
+  ],
+  [
+   "CHN",
+   "China"
+  ],
+  [
+   "CXR",
+   "Christmas Island"
+  ],
+  [
+   "CCK",
+   "Cocos (Keeling) Islands"
+  ],
+  [
+   "COL",
+   "Colombia"
+  ],
+  [
+   "COM",
+   "Comoros"
+  ],
+  [
+   "COG",
+   "Congo"
+  ],
+  [
+   "COD",
+   "Congo, Democratic Republic of the"
+  ],
+  [
+   "COK",
+   "Cook Islands"
+  ],
+  [
+   "CRI",
+   "Costa Rica"
+  ],
+  [
+   "CIV",
+   "Cote dIvoire"
+  ],
+  [
+   "HRV",
+   "Croatia"
+  ],
+  [
+   "CUB",
+   "Cuba"
+  ],
+  [
+   "CUW",
+   "Curacao"
+  ],
+  [
+   "CY",
+   "Cyprus"
+  ],
+  [
+   "CZE",
+   "Czech Republic"
+  ],
+  [
+   "DNK",
+   "Denmark"
+  ],
+  [
+   "DJI",
+   "Djibouti"
+  ],
+  [
+   "DMA",
+   "Dominica"
+  ],
+  [
+   "DOM",
+   "Dominican Republic"
+  ],
+  [
+   "ECU",
+   "Ecuador"
+  ],
+  [
+   "EGY",
+   "Egypt"
+  ],
+  [
+   "SLV",
+   "El Salvador"
+  ],
+  [
+   "GQ",
+   "Equatorial Guinea"
+  ],
+  [
+   "ERI",
+   "Eritrea"
+  ],
+  [
+   "EST",
+   "Estonia"
+  ],
+  [
+   "ETH",
+   "Ethiopia"
+  ],
+  [
+   "FLK",
+   "Falkland Islands (Malvinas)"
+  ],
+  [
+   "FRO",
+   "Faroe Islands"
+  ],
+  [
+   "FJ",
+   "Fiji"
+  ],
+  [
+   "FIN",
+   "Finland"
+  ],
+  [
+   "FRA",
+   "France"
+  ],
+  [
+   "GUF",
+   "French Guiana"
+  ],
+  [
+   "PYF",
+   "French Polynesia"
+  ],
+  [
+   "ATF",
+   "French Southern Territories"
+  ],
+  [
+   "GAB",
+   "Gabon"
+  ],
+  [
+   "GMB",
+   "Gambia"
+  ],
+  [
+   "GEO",
+   "Georgia"
+  ],
+  [
+   "DEU",
+   "Germany"
+  ],
+  [
+   "GHA",
+   "Ghana"
+  ],
+  [
+   "GIB",
+   "Gibraltar"
+  ],
+  [
+   "GRC",
+   "Greece"
+  ],
+  [
+   "GRL",
+   "Greenland"
+  ],
+  [
+   "GRD",
+   "Grenada"
+  ],
+  [
+   "GLP",
+   "Guadeloupe"
+  ],
+  [
+   "GUM",
+   "Guam"
+  ],
+  [
+   "GTM",
+   "Guatemala"
+  ],
+  [
+   "GGY",
+   "Guernsey"
+  ],
+  [
+   "GIN",
+   "Guinea"
+  ],
+  [
+   "GNB",
+   "Guinea-Bissau"
+  ],
+  [
+   "GUY",
+   "Guyana"
+  ],
+  [
+   "HTI",
+   "Haiti"
+  ],
+  [
+   "HMD",
+   "Heard Island and McDonald Islands"
+  ],
+  [
+   "VAT",
+   "Holy See (Vatican City State)"
+  ],
+  [
+   "HND",
+   "Honduras"
+  ],
+  [
+   "HKG",
+   "Hong Kong"
+  ],
+  [
+   "HUN",
+   "Hungary"
+  ],
+  [
+   "ISL",
+   "Iceland"
+  ],
+  [
+   "IND",
+   "India"
+  ],
+  [
+   "IRN",
+   "Iran, Islamic Republic of"
+  ],
+  [
+   "IRQ",
+   "Iraq"
+  ],
+  [
+   "IRL",
+   "Ireland"
+  ],
+  [
+   "IM",
+   "Isle of Man"
+  ],
+  [
+   "ISR",
+   "Israel"
+  ],
+  [
+   "ITA",
+   "Italy"
+  ],
+  [
+   "JAM",
+   "Jamaica"
+  ],
+  [
+   "JPN",
+   "Japan"
+  ],
+  [
+   "JE",
+   "Jersey"
+  ],
+  [
+   "JOR",
+   "Jordan"
+  ],
+  [
+   "KAZ",
+   "Kazakhstan"
+  ],
+  [
+   "KEN",
+   "Kenya"
+  ],
+  [
+   "KI",
+   "Kiribati"
+  ],
+  [
+   "PRK",
+   "Korea, Democratic People's Republic of"
+  ],
+  [
+   "KOR",
+   "Korea, the Republic of"
+  ],
+  [
+   "KR",
+   "Kosovo"
+  ],
+  [
+   "KWT",
+   "Kuwait"
+  ],
+  [
+   "KGZ",
+   "Kyrgyzstan"
+  ],
+  [
+   "LAO",
+   "Lao Peoples Democratic Republic"
+  ],
+  [
+   "LVA",
+   "Latvia"
+  ],
+  [
+   "LBN",
+   "Lebanon"
+  ],
+  [
+   "LSO",
+   "Lesotho"
+  ],
+  [
+   "LBR",
+   "Liberia"
+  ],
+  [
+   "LBY",
+   "Libya"
+  ],
+  [
+   "LIE",
+   "Liechtenstein"
+  ],
+  [
+   "LTU",
+   "Lithuania"
+  ],
+  [
+   "LUX",
+   "Luxembourg"
+  ],
+  [
+   "MAC",
+   "Macao"
+  ],
+  [
+   "MK",
+   "Macedonia, The Former Yugoslav Republic of"
+  ],
+  [
+   "MDG",
+   "Madagascar"
+  ],
+  [
+   "MWI",
+   "Malawi"
+  ],
+  [
+   "MYS",
+   "Malaysia"
+  ],
+  [
+   "MDV",
+   "Maldives"
+  ],
+  [
+   "MLI",
+   "Mali"
+  ],
+  [
+   "MLT",
+   "Malta"
+  ],
+  [
+   "MHL",
+   "Marshall Islands"
+  ],
+  [
+   "MTQ",
+   "Martinique"
+  ],
+  [
+   "MRT",
+   "Mauritania"
+  ],
+  [
+   "MUS",
+   "Mauritius"
+  ],
+  [
+   "YT",
+   "Mayotte"
+  ],
+  [
+   "MEX",
+   "Mexico"
+  ],
+  [
+   "FSM",
+   "Micronesia, Federated States of"
+  ],
+  [
+   "MDA",
+   "Moldova, the Republic of"
+  ],
+  [
+   "MCO",
+   "Monaco"
+  ],
+  [
+   "MNG",
+   "Mongolia"
+  ],
+  [
+   "MNE",
+   "Montenegro"
+  ],
+  [
+   "MSR",
+   "Montserrat"
+  ],
+  [
+   "MAR",
+   "Morocco"
+  ],
+  [
+   "MOZ",
+   "Mozambique"
+  ],
+  [
+   "MM",
+   "Myanmar"
+  ],
+  [
+   "NAM",
+   "Namibia"
+  ],
+  [
+   "NRU",
+   "Nauru"
+  ],
+  [
+   "NPL",
+   "Nepal"
+  ],
+  [
+   "NLD",
+   "Netherlands"
+  ],
+  [
+   "NCL",
+   "New Caledonia"
+  ],
+  [
+   "NZL",
+   "New Zealand"
+  ],
+  [
+   "NIC",
+   "Nicaragua"
+  ],
+  [
+   "NER",
+   "Niger"
+  ],
+  [
+   "NGA",
+   "Nigeria"
+  ],
+  [
+   "NIU",
+   "Niue"
+  ],
+  [
+   "NFK",
+   "Norfolk Island"
+  ],
+  [
+   "MNP",
+   "Northern Mariana Islands"
+  ],
+  [
+   "NOR",
+   "Norway"
+  ],
+  [
+   "OMN",
+   "Oman"
+  ],
+  [
+   "PAK",
+   "Pakistan"
+  ],
+  [
+   "PLW",
+   "Palau"
+  ],
+  [
+   "PS",
+   "Palestine, State of"
+  ],
+  [
+   "PAN",
+   "Panama"
+  ],
+  [
+   "PNG",
+   "Papua New Guinea"
+  ],
+  [
+   "PRY",
+   "Paraguay"
+  ],
+  [
+   "PER",
+   "Peru"
+  ],
+  [
+   "PHL",
+   "Philippines"
+  ],
+  [
+   "PCN",
+   "Pitcairn"
+  ],
+  [
+   "POL",
+   "Poland"
+  ],
+  [
+   "PRT",
+   "Portugal"
+  ],
+  [
+   "PRI",
+   "Puerto Rico"
+  ],
+  [
+   "OAT",
+   "Qatar"
+  ],
+  [
+   "REU",
+   "Reunion"
+  ],
+  [
+   "ROU",
+   "Romania"
+  ],
+  [
+   "RUS",
+   "Russian Federation"
+  ],
+  [
+   "RWA",
+   "Rwanda"
+  ],
+  [
+   "BLM",
+   "Saint Barthelemy"
+  ],
+  [
+   "SHN",
+   "Saint Helena, Ascension and Tristan da Cunha"
+  ],
+  [
+   "KNA",
+   "Saint Kitts and Nevis"
+  ],
+  [
+   "LCA",
+   "Saint Lucia"
+  ],
+  [
+   "MAF",
+   "Saint Martin (French part)"
+  ],
+  [
+   "SPM",
+   "Saint Pierre and Miquelon"
+  ],
+  [
+   "VCT",
+   "Saint Vincent and the Grenadines"
+  ],
+  [
+   "WS",
+   "Samoa"
+  ],
+  [
+   "SMR",
+   "San Marino"
+  ],
+  [
+   "STP",
+   "Sao Tome and Principe"
+  ],
+  [
+   "SAU",
+   "Saudi Arabia"
+  ],
+  [
+   "SEN",
+   "Senegal"
+  ],
+  [
+   "SRB",
+   "Serbia"
+  ],
+  [
+   "SYC",
+   "Seychelles"
+  ],
+  [
+   "SLE",
+   "Sierra Leone"
+  ],
+  [
+   "SGP",
+   "Singapore"
+  ],
+  [
+   "SXM",
+   "Sint Maarten (Dutch part)"
+  ],
+  [
+   "SVK",
+   "Slovakia"
+  ],
+  [
+   "SVN",
+   "Slovenia"
+  ],
+  [
+   "SB",
+   "Solomon Islands"
+  ],
+  [
+   "SOM",
+   "Somalia"
+  ],
+  [
+   "ZAF",
+   "South Africa"
+  ],
+  [
+   "GS",
+   "South Georgia And The South Sandwich Islands"
+  ],
+  [
+   "SSD",
+   "South Sudan"
+  ],
+  [
+   "ESP",
+   "Spain"
+  ],
+  [
+   "LKA",
+   "Sri Langka"
+  ],
+  [
+   "LK",
+   "Stateless"
+  ],
+  [
+   "SDN",
+   "Sudan"
+  ],
+  [
+   "SUR",
+   "Suriname"
+  ],
+  [
+   "SJM",
+   "Svalbard and Jan Mayen"
+  ],
+  [
+   "SWZ",
+   "Swaziland"
+  ],
+  [
+   "SWE",
+   "Sweden"
+  ],
+  [
+   "CHE",
+   "Switzerland"
+  ],
+  [
+   "SYR",
+   "Syrian Arab Republic"
+  ],
+  [
+   "TWN",
+   "Taiwan"
+  ],
+  [
+   "TJK",
+   "Tajikistan"
+  ],
+  [
+   "TZ",
+   "Tanzania, United Republic of"
+  ],
+  [
+   "THA",
+   "Thailand"
+  ],
+  [
+   "TLS",
+   "Timor-Leste"
+  ],
+  [
+   "TGO",
+   "Togo"
+  ],
+  [
+   "TKL",
+   "Tokelau"
+  ],
+  [
+   "TON",
+   "Tonga"
+  ],
+  [
+   "TTO",
+   "Trinidad and Tobago"
+  ],
+  [
+   "TUN",
+   "Tunisia"
+  ],
+  [
+   "TUR",
+   "Turkey"
+  ],
+  [
+   "TKM",
+   "Turkmenistan"
+  ],
+  [
+   "TCA",
+   "Turks and Caicos Islands"
+  ],
+  [
+   "TUV",
+   "Tuvalu"
+  ],
+  [
+   "UGA",
+   "Uganda"
+  ],
+  [
+   "UKR",
+   "Ukraine"
+  ],
+  [
+   "ARE",
+   "United Arab Emirates"
+  ],
+  [
+   "GBR",
+   "United Kingdom"
+  ],
+  [
+   "UMI",
+   "United States Minor Outlying Islands"
+  ],
+  [
+   "USA",
+   "United States of America"
+  ],
+  [
+   "URY",
+   "Uruguay"
+  ],
+  [
+   "UZB",
+   "Uzbekistan"
+  ],
+  [
+   "VUT",
+   "Vanuatu"
+  ],
+  [
+   "VEN",
+   "Venezuela, Bolivarian Republic of"
+  ],
+  [
+   "VNM",
+   "Viet Nam"
+  ],
+  [
+   "VGB",
+   "Virgin Islands, British"
+  ],
+  [
+   "VIR",
+   "Virgin Islands, U.S."
+  ],
+  [
+   "WLF",
+   "Wallis and Futuna"
+  ],
+  [
+   "ESH",
+   "Western Sahara"
+  ],
+  [
+   "YEM",
+   "Yemen"
+  ],
+  [
+   "ZMB",
+   "Zambia"
+  ],
+  [
+   "ZWE",
+   "Zimbabwe"
+  ]
+ ]
+}

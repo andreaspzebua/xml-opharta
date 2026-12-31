@@ -1,0 +1,282 @@
+<div class="pita"><div class="wrap"><b>Data tetap di perangkat Anda.</b> Tidak ada NIK, NPWP, atau nilai harta yang dikirim ke internet.</div></div>
+<header class="wrap kepala">
+  <h1>Generator XML Daftar Harta SPT Tahunan OP <span>by <a href="https://taxyapper.my.id" target="_blank" rel="noopener">taxyapper</a></span></h1>
+  <details class="verlog"><summary id="app-ver">v2.1</summary><dl id="app-log"></dl></details>
+  <p class="sub">Isi daftar harta lewat formulir atau satu file Excel versi taxyapper, lalu unduh XML yang siap diunggah ke Lampiran L-1 SPT Tahunan di Coretax.</p>
+</header>
+
+<main class="wrap">
+<nav class="tab" role="tablist" aria-label="Menu aplikasi" id="mainnav">
+  <button role="tab" data-view="generator" aria-selected="true">Generator</button>
+  <button role="tab" data-view="update" aria-selected="false">Update Template</button>
+  <button role="tab" data-view="panduan" aria-selected="false">Panduan</button>
+  <button role="tab" data-view="kontak" aria-selected="false">Hubungi saya</button>
+</nav>
+<div class="panel">
+<div id="v-generator" data-v>
+  <section class="card" id="sec-profile">
+    <h2><span class="step">1</span> Identitas Wajib Pajak</h2>
+    <p class="sub">NPWP dan tahun pajak ini akan dipakai di semua file XML.</p>
+    <div class="grid g3">
+      <div>
+        <label class="f" for="p-tin">NIK / NPWP 16 digit <span class="req">*</span> <span class="counter" id="p-tin-count">0/16</span></label>
+        <input type="text" id="p-tin" inputmode="numeric" maxlength="16" placeholder="Contoh: 3374041708870003" autocomplete="off">
+        <div id="p-tin-msg"></div>
+      </div>
+      <div>
+        <label class="f" for="p-year">Tahun pajak <span class="req">*</span></label>
+        <input type="text" id="p-year" inputmode="numeric" maxlength="4" placeholder="2025">
+        <div id="p-year-msg"></div>
+      </div>
+      <div>
+        <label class="f" for="p-name">Nama Wajib Pajak <span class="muted small">(opsional)</span></label>
+        <input type="text" id="p-name" placeholder="Untuk isian otomatis 'atas nama'">
+        <div class="help">Tidak masuk ke XML header; hanya membantu mengisi kolom nama pemilik.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" id="sec-data">
+    <h2><span class="step">2</span> Isi Daftar Harta</h2>
+    <p class="sub">Pilih kelompok harta, lalu klik <b>Tambah harta</b>. Sudah punya file Excel/XML dari Coretax, atau Excel versi taxyapper yang sudah terisi? Gunakan <b>Impor file</b>.</p>
+    <div class="jenis" role="group" aria-label="Kelompok harta" id="tabs"></div>
+    <div class="kotak-excel" id="kotak-excel">
+      <p class="ke-head"><b>Lebih suka mengisi di Excel?</b> Unduh salah satu versi Excel di bawah, isi, lalu impor kembali di sini. Aplikasi membuat XML terpisah untuk setiap jenis harta yang terisi.</p>
+      <div class="ke-versi">
+        <section>
+          <h3>Excel versi DJP</h3>
+          <p>Tata letak template Excel Coretax: satu file per jenis harta, NPWP di B1, tahun pajak di B2, judul kolom di baris 3. Cocok bila sudah terbiasa dengan template DJP.</p>
+          <div class="aksi"><button class="btn" id="btn-djp">⬇ Unduh kosong (.zip)</button><button class="btn" id="btn-djp-data">⬇ Unduh berisi data saat ini</button></div>
+        </section>
+        <section class="utama">
+          <h3>Excel versi taxyapper <span class="tag-baru" id="tpl-ver-tag"></span></h3>
+          <p>Satu file, satu tab per jenis harta. Judul kolom berbahasa Indonesia, petunjuk tiap kolom, dan daftar pilihan untuk jenis harta, negara, serta pilihan lain. Disarankan untuk orang awam.</p>
+          <div class="sheetlist" id="sheetlist" aria-label="Tab dalam file Excel"></div>
+          <div class="aksi"><button class="btn primary" id="btn-tpl">⬇ Unduh kosong</button><button class="btn" id="btn-tpl-data">⬇ Unduh berisi data saat ini</button></div>
+        </section>
+      </div>
+      <div class="ke-impor">
+        <h3>Impor Excel yang sudah diisi</h3>
+        <div class="drop" id="drop-tpl" tabindex="0" role="button" aria-label="Pilih file Excel untuk diimpor">
+          <b>📂 Pilih file Excel</b> <span class="small muted">atau seret ke sini. Excel versi DJP, versi taxyapper, atau hasil Ekspor Coretax. Bisa beberapa file sekaligus.</span>
+        </div>
+        <input type="file" id="file-tpl" accept=".xlsx,.xlsm" multiple hidden>
+        <div class="radio-row">
+          <label><input type="radio" name="tmode" value="replace" checked> Ganti data yang ada</label>
+          <label><input type="radio" name="tmode" value="append"> Tambahkan ke data yang ada</label>
+        </div>
+        <div class="log" id="tpl-log"></div>
+        <div class="toolbar" id="tpl-result" hidden>
+          <button class="btn koral" id="btn-tpl-zip">⬇ Unduh semua XML (.zip)</button>
+          <button class="btn" id="btn-tpl-review">Lihat ringkasan &amp; unduh per jenis</button>
+        </div>
+      </div>
+      <details class="ke-cara">
+        <summary>Cara mengisi Excel versi taxyapper</summary>
+        <ul class="small">
+          <li>Isi NPWP dan tahun pajak di tab <b>MULAI</b>.</li>
+          <li>Klik sel, lalu pilih dari panah dropdown untuk <b>Jenis harta</b>, negara, dan pilihan lain. Petunjuk kolom muncul saat sel dipilih.</li>
+          <li>Kolom bertanda * wajib diisi. Nilai rupiah ditulis angka saja, mis. <b>15000000</b>.</li>
+          <li>Negara boleh dikosongkan bila Indonesia. Kendaraan atas nama sendiri cukup isi jenis, merek, nomor polisi, tahun, dan nilai.</li>
+          <li>Tab yang tidak punya harta biarkan kosong. Jangan mengubah judul kolom dan nama tab.</li>
+          <li>Excel versi lama bisa diperbarui di tab <b>Update Template</b>.</li>
+        </ul>
+      </details>
+    </div>
+    <div id="cat-intro" class="intro"></div>
+    <div class="toolbar">
+      <button class="btn primary" id="btn-add">＋ Tambah harta</button>
+      <button class="btn" id="btn-import">📂 Impor file (Excel/XML)</button>
+      <button class="btn" id="btn-paste">📋 Tempel dari Excel</button>
+      <span class="grow"></span>
+      <input type="search" id="q" placeholder="Cari di daftar…" style="max-width:220px">
+      <button class="btn danger" id="btn-clear">Kosongkan</button>
+    </div>
+    <div class="tablewrap" id="table"></div>
+    <div class="toolbar small muted" id="cat-total"></div>
+  </section>
+
+  <section class="card" id="sec-out">
+    <h2><span class="step">3</span> Periksa & Unduh XML</h2>
+    <p class="sub">Coretax meminta satu file XML untuk setiap kelompok harta. Unduh file untuk kelompok yang ada isinya saja.</p>
+    <div class="unduh">
+    <div id="global-alert"></div>
+    <div class="tablewrap"><table class="sumtable" id="summary"></table></div>
+    <div class="toolbar">
+      <button class="btn primary" id="btn-zip">⬇ Unduh semua XML (.zip)</button>
+      <span class="grow"></span>
+      <button class="btn" id="btn-simpan">💾 Simpan data…</button>
+      <button class="btn" id="btn-restore">↩ Buka cadangan</button>
+      <input type="file" id="file-restore" accept=".json,application/json" hidden>
+    </div>
+    </div>
+    <p class="small muted">Data juga tersimpan otomatis di browser ini, sehingga tidak hilang bila halaman tertutup. Klik <b>Simpan data</b> untuk menyimpannya ke Excel versi taxyapper, Excel versi DJP, atau file cadangan, misalnya untuk dipindah ke perangkat lain.</p>
+  </section>
+</div>
+
+<div id="v-update" data-v hidden>
+  <section class="card">
+    <h2>Update Template</h2>
+    <p class="sub">Punya Excel versi taxyapper yang diunduh sebelum ada versi terbaru? Unggah di sini. Isinya dipindahkan ke template versi terbaru, lalu file baru langsung diunduh. Data di aplikasi tidak berubah.</p>
+    <div class="pb-kartu">
+      <h3>Excel versi taxyapper</h3>
+      <p class="pb-versi">Versi terbaru: <span class="baru" id="pb-ver"></span></p>
+      <div class="info small"><b>Yang baru di versi ini:</b><ul id="pb-new"></ul></div>
+      <div class="drop" id="drop-upd" tabindex="0" role="button" aria-label="Pilih Excel versi lama" style="margin-top:14px">
+        <div style="font-size:26px">🔄</div>
+        <b>Pilih Excel versi lama</b><br><span class="small muted">Excel versi taxyapper lama, Excel versi DJP, atau hasil Ekspor Coretax</span>
+      </div>
+      <input type="file" id="file-upd" accept=".xlsx,.xlsm" multiple hidden>
+      <ul class="pb-daftar" id="pb-hasil"></ul>
+      <details class="pb-log" style="margin-top:14px"><summary>Riwayat versi template</summary><dl id="pb-log"></dl></details>
+    </div>
+  </section>
+</div>
+
+<div id="v-panduan" data-v hidden>
+  <section class="card" id="sec-help">
+    <p class="sub">Langkah memakai aplikasi ini dan mengunggah hasilnya ke Coretax.</p>
+    <h2>Panduan singkat</h2>
+    <details class="faq" open>
+      <summary>Cara mengunggah XML ke Coretax</summary>
+      <ol>
+        <li>Buat/buka konsep SPT Tahunan PPh Orang Pribadi di Coretax.</li>
+        <li>Masuk ke <b>Lampiran 1 (L-1) – Bagian Harta</b>, pilih kelompok harta yang sesuai.</li>
+        <li>Gunakan tombol <b>Impor Data</b>/unggah XML, lalu pilih file XML kelompok tersebut dari aplikasi ini.</li>
+        <li>Ulangi untuk setiap kelompok harta, lalu periksa kembali hasilnya di Coretax sebelum menyimpan.</li>
+      </ol>
+      <p class="small muted">Nama menu di Coretax dapat berubah sewaktu-waktu. NPWP dan tahun pajak di XML harus sama dengan SPT yang sedang Anda isi.</p>
+    </details>
+    <details class="faq">
+      <summary>Mengisi lewat Excel versi taxyapper (satu file, banyak tab)</summary>
+      <ol>
+        <li>Di tab <b>Generator</b>, pada kotak Excel di bawah pilihan jenis harta, klik <b>Unduh kosong</b> di bagian Excel versi taxyapper.</li>
+        <li>Isi NPWP dan tahun pajak di tab <b>MULAI</b>, lalu isi tab 1 sampai 6 sesuai jenis harta. Tab yang tidak punya harta biarkan kosong.</li>
+        <li>Impor kembali file tersebut di kotak yang sama. Aplikasi membaca semua tab sekaligus dan menyiapkan satu XML untuk setiap jenis harta yang terisi.</li>
+        <li>Periksa hasilnya di tab <b>Generator</b> (baris bermasalah ditandai merah), lalu unduh XML.</li>
+      </ol>
+      <p class="small muted">Sudah mengisi di aplikasi dan ingin melanjutkan di Excel? Klik <b>Unduh berisi data saat ini</b>. Excel lama dari versi sebelumnya bisa diperbarui di tab <b>Update Template</b>.</p>
+    </details>
+    <details class="faq">
+      <summary>Mengedit data dari Coretax / tahun lalu</summary>
+      <ul>
+        <li>Di Coretax, klik <b>Ekspor</b> pada tabel daftar harta (hasilnya file <i>data_export_….xlsx</i>). Di aplikasi ini klik <b>Impor file</b> dan pilih file tersebut apa adanya. Template Excel Coretax dan file XML juga bisa diimpor. Kelompok harta dikenali otomatis dari judul kolom.</li>
+        <li>File ekspor Coretax tidak memuat NPWP dan tahun pajak, jadi pastikan langkah 1 sudah terisi.</li>
+        <li><b>Penting:</b> bila semua harta (lama + tambahan) diunggah ulang lewat XML, periksa apakah Coretax menambahkan baris baru atau mengganti data lama. Bila menambahkan, hapus dulu baris lama di Coretax agar tidak dobel – atau buat XML yang hanya berisi harta tambahan.</li>
+        <li>Anda bisa memilih <b>tambahkan</b> ke data yang ada atau <b>ganti</b> data kelompok tersebut.</li>
+        <li>Untuk SPT tahun berikutnya, cukup ubah <b>Tahun pajak</b> dan perbarui nilai per 31 Desember.</li>
+        <li>Anda juga bisa menyalin baris dari Excel (blok sel tanpa/ dengan judul kolom) lalu klik <b>Tempel dari Excel</b>.</li>
+      </ul>
+    </details>
+    <details class="faq">
+      <summary>Arti "Keterangan PPS"</summary>
+      <p>Isi hanya bila harta tersebut pernah diungkapkan dalam Program Pengungkapan Sukarela (PPS): <b>01</b> = Harta PPS, <b>02</b> = Harta Investasi PPS. Jika tidak, biarkan kosong.</p>
+    </details>
+    <details class="faq">
+      <summary>Tentang aplikasi & pembaruan format</summary>
+      <p class="small">Mengikuti <span id="cfg-ver"></span>. Daftar kode harta, kolom, dan nama tag XML diatur dalam satu blok konfigurasi sehingga mudah diperbarui bila Coretax mengubah template. <a href="#" id="btn-sample">Muat data contoh</a> untuk latihan.</p>
+    </details>
+  </section>
+</div>
+
+<div id="v-kontak" data-v hidden>
+  <section class="card kontak">
+    <h2>Hubungi saya</h2>
+    <div class="kt-grid">
+      <img class="kt-av" src="__MASCOT__" width="266" height="266" alt="Ilustrasi taxyapper melambaikan tangan">
+      <div class="kt-main">
+        <p class="kt-name"><b>taxyapper</b><span class="kt-tag">@tax.in.talk</span></p>
+        <p>Punya pertanyaan, masukan, atau menemukan hal yang perlu diperbaiki di generator ini? Sapa saya lewat Instagram, kunjungi website taxyapper, buka semua tautan saya di Linktree, atau kirim pesan lewat formulir di bawah.</p>
+        <div class="kt-links">
+          <a class="kt-l" href="https://taxyapper.my.id" target="_blank" rel="noopener"><span class="kt-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg></span><span><b>Website</b><small>taxyapper.my.id</small></span></a>
+          <a class="kt-l" href="https://www.instagram.com/tax.in.talk/" target="_blank" rel="noopener"><span class="kt-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1"/></svg></span><span><b>Instagram</b><small>@tax.in.talk</small></span></a>
+          <a class="kt-l" href="https://linktr.ee/taxyapper" target="_blank" rel="noopener"><span class="kt-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9"/></svg></span><span><b>Linktree</b><small>linktr.ee/taxyapper</small></span></a>
+          <a class="kt-l" href="mailto:taxyapper@gmail.com"><span class="kt-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="m3.5 7 8.5 6.5L20.5 7"/></svg></span><span><b>Email</b><small style="user-select:all">taxyapper@gmail.com</small></span></a>
+        </div>
+      </div>
+    </div>
+    <div class="kt-form">
+      <h3>Kirim masukan atau apresiasi</h3>
+      <iframe data-tally-src="https://tally.so/embed/q5ba1O?aplikasi=xmlharta&amp;hideTitle=1&amp;transparentBackground=1&amp;dynamicHeight=1" loading="lazy" width="100%" height="420" frameborder="0" marginheight="0" marginwidth="0" title="Formulir masukan dan apresiasi"></iframe>
+      <p class="small muted">Formulir tidak tampil? <a href="https://tally.so/r/q5ba1O?aplikasi=xmlharta" target="_blank" rel="noopener">Buka formulirnya di halaman baru</a>.</p>
+    </div>
+  </section>
+</div>
+
+</div>
+  <footer class="foot">
+    <p>Alat bantu edukasi pribadi oleh taxyapper. Bukan aplikasi resmi Direktorat Jenderal Pajak. Penjelasan resmi: Kring Pajak 1500200 atau KPP terdaftar.</p>
+    <p>Selalu periksa kembali data di Coretax sebelum SPT dikirim. Alat bantu pajak lain: <a href="https://taxyapper.my.id" target="_blank" rel="noopener">taxyapper.my.id</a></p>
+  </footer>
+</main>
+
+<!-- Dialog: form harta -->
+<dialog id="dlg-form">
+  <form method="dialog" id="form" novalidate>
+    <div class="dlg-h"><h3 id="form-title">Tambah harta</h3><button class="x" value="cancel" formnovalidate aria-label="Tutup">×</button></div>
+    <div class="dlg-b"><div class="grid g2" id="form-fields"></div></div>
+    <div class="dlg-f">
+      <button class="btn" value="cancel" formnovalidate>Batal</button>
+      <button class="btn" id="btn-save-more" type="button">Simpan & tambah lagi</button>
+      <button class="btn primary" id="btn-save" type="button">Simpan</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Dialog: impor -->
+<dialog id="dlg-import">
+  <div class="dlg-h"><h3>Impor file Excel / XML</h3><button class="x" data-close aria-label="Tutup">×</button></div>
+  <div class="dlg-b">
+    <div class="alert ok" style="margin-top:0"><b>Melanjutkan isian dari Coretax?</b> Di Coretax, buka daftar harta per kelompok lalu klik <b>Ekspor</b> (file <i>data_export_….xlsx</i>). Impor file itu di sini apa adanya – tidak perlu dipindah ke template Excel lagi.</div>
+    <div style="margin-bottom:10px"><label class="f" for="icat">Kelompok harta</label><select id="icat"></select>
+      <div class="help">Biarkan "Deteksi otomatis". Pilih manual hanya bila file tidak dikenali.</div></div>
+    <div class="drop" id="drop">
+      <div style="font-size:28px">📂</div>
+      <b>Klik untuk memilih file</b> atau seret file ke sini<br>
+      <span class="small muted">Bisa beberapa file sekaligus: .xlsx (Excel versi taxyapper, Excel versi DJP, hasil Ekspor tabel Coretax, atau template Excel Coretax), .xml, .csv</span>
+    </div>
+    <input type="file" id="file-import" accept=".xlsx,.xlsm,.xml,.csv,.txt" multiple hidden>
+    <div class="radio-row">
+      <label><input type="radio" name="imode" value="append" checked> Tambahkan ke data yang ada</label>
+      <label><input type="radio" name="imode" value="replace"> Ganti data kelompok yang diimpor</label>
+    </div>
+    <div class="log" id="import-log"></div>
+  </div>
+  <div class="dlg-f"><button class="btn primary" data-close>Selesai</button></div>
+</dialog>
+
+<!-- Dialog: tempel -->
+<dialog id="dlg-paste">
+  <div class="dlg-h"><h3 id="paste-title">Tempel dari Excel</h3><button class="x" data-close aria-label="Tutup">×</button></div>
+  <div class="dlg-b">
+    <p class="small" style="margin-top:0">Salin (Ctrl+C) blok sel dari Excel lalu tempel (Ctrl+V) di bawah. Urutan kolom harus sama dengan template Coretax:</p>
+    <p class="small" id="paste-cols"></p>
+    <textarea class="paste" id="paste-area" placeholder="Tempel di sini…"></textarea>
+    <div class="radio-row">
+      <label><input type="radio" name="pmode" value="append" checked> Tambahkan</label>
+      <label><input type="radio" name="pmode" value="replace"> Ganti data kelompok ini</label>
+    </div>
+    <div class="log" id="paste-log"></div>
+  </div>
+  <div class="dlg-f"><button class="btn" data-close>Batal</button><button class="btn primary" id="btn-paste-go">Masukkan data</button></div>
+</dialog>
+
+<!-- Dialog: simpan -->
+<dialog id="dlg-simpan" class="simpan">
+  <div class="dlg-h"><h3>Simpan data ke…</h3><button class="x" data-close aria-label="Tutup">×</button></div>
+  <div class="dlg-b" style="display:grid;gap:10px">
+    <button class="pilihan" data-simpan="taxyapper"><b>Excel versi taxyapper</b><span>Satu file, tab per jenis harta, lengkap dengan daftar pilihan. Bisa dilanjutkan di Excel lalu diunggah lagi di sini.</span></button>
+    <button class="pilihan" data-simpan="djp"><b>Excel versi DJP</b><span>Tata letak template Excel Coretax, satu file per jenis harta (dikemas .zip bila lebih dari satu).</span></button>
+    <button class="pilihan" data-simpan="json"><b>File cadangan aplikasi (.json)</b><span>Salinan persis data di aplikasi ini, untuk dibuka lagi lewat Buka cadangan di perangkat lain.</span></button>
+  </div>
+</dialog>
+
+<!-- Dialog: konfirmasi -->
+<dialog id="dlg-confirm">
+  <div class="dlg-h"><h3 id="cf-title">Konfirmasi</h3></div>
+  <div class="dlg-b" id="cf-body"></div>
+  <div class="dlg-f"><button class="btn" id="cf-no">Batal</button><button class="btn primary" id="cf-yes">Ya, lanjutkan</button></div>
+</dialog>
+
+<datalist id="countries"></datalist>
+<div class="toast" id="toast"></div>
