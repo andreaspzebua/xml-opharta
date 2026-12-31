@@ -8,7 +8,7 @@ Aplikasi web statis (1 file HTML, tanpa server, tanpa pustaka luar). Semua data 
 - `src/` — sumber untuk pengembangan (config.js, app.js, style.css, body.html, countries.json). Jalankan `python3 build.py ../index.html` di folder `src` untuk membangun ulang `index.html`. Font Satoshi dan gambar maskot (`src/assets/`) disisipkan ke dalam HTML.
 
 ## Domain & tampilan
-- Rencana alamat: https://xmlharta-op.taxyapper.my.id/ (sudah dipasang sebagai canonical/og:url). Cukup unggah `index.html` ke root domain itu.
+- Rencana alamat: https://xmlhartaop.taxyapper.my.id/ (sudah dipasang sebagai canonical/og:url). Cukup unggah `index.html` ke root domain itu.
 - Tampilan disamakan dengan Generator XML PPh 21 (xmlpph21.taxyapper.my.id): kertas bergaris krem, tinta teal #0E5E5A, koral #FF8A65, stabilo #FFB59C, tab map folder, panel berbayangan tegas. Judul Satoshi (disisipkan), teks Atkinson Hyperlegible Next, angka Atkinson Hyperlegible Mono (Google Fonts).
 - Menu: Generator, Update Template, Panduan, Hubungi saya. Unduh Excel versi DJP / versi taxyapper dan impornya ada di kotak Excel pada tab Generator (tautan `#excel` menggulir ke kotak itu). Tautan lain: `#update`, `#panduan`, `#kontak`.
 - Tab Hubungi saya memakai formulir Tally yang sama dengan Pemandu SPT OP (q5ba1O) dengan parameter `aplikasi=xmlharta`.

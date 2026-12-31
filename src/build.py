@@ -28,10 +28,10 @@ html = f'''<!DOCTYPE html>
 <title>Generator XML Daftar Harta – SPT Tahunan OP (Coretax) · taxyapper</title>
 <meta name="description" content="Alat bantu gratis dari taxyapper untuk mengisi daftar harta Lampiran L-1 SPT Tahunan Orang Pribadi dan menghasilkan file XML yang siap diunggah ke Coretax. Bisa lewat formulir atau satu file Excel versi taxyapper.">
 <meta name="claude:search" content="Alat bantu taxyapper berbasis browser untuk mengisi daftar harta Lampiran L-1 SPT Tahunan Orang Pribadi dan membuat file XML impor Coretax. Menu Generator, Excel taxyapper (satu file Excel bertab per jenis harta, diunggah menjadi beberapa XML), Update Template, Panduan, dan Hubungi saya. Tampilan teal, koral, dan krem seperti taxyapper.my.id.">
-<link rel="canonical" href="https://xmlharta-op.taxyapper.my.id/">
+<link rel="canonical" href="https://xmlhartaop.taxyapper.my.id/">
 <meta property="og:title" content="Generator XML Daftar Harta SPT Tahunan OP">
 <meta property="og:description" content="Isi daftar harta lewat formulir atau satu Excel versi taxyapper, unduh XML siap unggah ke Coretax.">
-<meta property="og:url" content="https://xmlharta-op.taxyapper.my.id/">
+<meta property="og:url" content="https://xmlhartaop.taxyapper.my.id/">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#0E5E5A">
 <link rel="icon" href="{favicon}">
