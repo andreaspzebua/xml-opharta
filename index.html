@@ -270,7 +270,7 @@ textarea.paste{min-height:180px;font-family:var(--mono);font-size:13px}
 <div class="pita"><div class="wrap"><b>Data tetap di perangkat Anda.</b> File, NIK, dan nilai harta tidak diunggah ke internet.</div></div>
 <header class="wrap kepala">
   <h1>Generator XML Daftar Harta SPT Tahunan OP <span>by <a href="https://taxyapper.my.id" target="_blank" rel="noopener">taxyapper</a></span></h1>
-  <details class="verlog"><summary id="app-ver">v2.2</summary><dl id="app-log"></dl></details>
+  <details class="verlog"><summary id="app-ver">v1.0</summary><dl id="app-log"></dl></details>
   <p class="sub">Isi daftar harta lewat formulir atau satu file Excel versi taxyapper, lalu unduh XML yang siap diunggah ke Lampiran L-1 SPT Tahunan di Coretax.</p>
 </header>
 
@@ -1117,7 +1117,7 @@ window.HARTA_CONFIG.countries = [["IDN","Indonesia"],["AFG","Afghanistan"],["ALA
     '<fonts count="6"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="15"/><color rgb="FF0E5E5A"/><name val="Calibri"/></font><font><i/><sz val="9"/><color rgb="FF4D4440"/><name val="Calibri"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font><font><b/><sz val="11"/><color rgb="FF2B1A12"/><name val="Calibri"/></font><font><u/><sz val="11"/><color rgb="FFC2410C"/><name val="Calibri"/></font></fonts>' +
     '<fills count="6"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF0E5E5A"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFF1E6DC"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFFFE3D6"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FF5E8F8B"/></patternFill></fill></fills>' +
     '<borders count="2"><border/><border><left style="thin"><color rgb="FFD8C9BB"/></left><right style="thin"><color rgb="FFD8C9BB"/></right><top style="thin"><color rgb="FFD8C9BB"/></top><bottom style="thin"><color rgb="FFD8C9BB"/></bottom></border></borders>' +
-    '<cellStyleXfs count="1"><xf/></cellStyleXfs><cellXfs count="10">' +
+    '<cellStyleXfs count="1"><xf/></cellStyleXfs><cellXfs count="11">' +
     '<xf xfId="0"/>' + // 0 biasa
     '<xf xfId="0" fontId="1" applyFont="1"/>' + // 1 judul
     '<xf xfId="0" fontId="2" fillId="3" borderId="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment wrapText="1" vertical="top"/></xf>' + // 2 petunjuk kolom
@@ -1128,6 +1128,7 @@ window.HARTA_CONFIG.countries = [["IDN","Indonesia"],["AFG","Afghanistan"],["ALA
     '<xf xfId="0" numFmtId="49" fillId="4" borderId="1" applyNumberFormat="1" applyFill="1" applyBorder="1"/>' + // 7 kotak isian
     '<xf xfId="0" fontId="3" fillId="5" borderId="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment wrapText="1" vertical="center"/></xf>' + // 8 judul kolom opsional
     '<xf xfId="0" applyAlignment="1"><alignment wrapText="1" vertical="top"/></xf>' + // 9 teks panjang
+    '<xf xfId="0" fontId="4" numFmtId="164" fillId="3" borderId="1" applyFont="1" applyNumberFormat="1" applyFill="1" applyBorder="1"/>' + // 10 total tebal
     '</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>';
   const xmlAttr = (v, max) => xmlEsc(String(v).slice(0, max)).replace(/"/g, "&quot;");
   function buildXlsx(sheets) {
@@ -1135,6 +1136,7 @@ window.HARTA_CONFIG.countries = [["IDN","Indonesia"],["AFG","Afghanistan"],["ALA
       if (c == null || c === "") return "";
       if (typeof c !== "object") c = { v: c };
       const st = c.s ? ` s="${c.s}"` : "", v = c.v ?? "";
+      if (c.f) return `<c r="${ref}"${st}><f>${xmlEsc(c.f)}</f>${v !== "" ? `<v>${v}</v>` : ""}</c>`;
       if (v === "") return c.s ? `<c r="${ref}"${st}/>` : "";
       if (c.num && /^-?\d+$/.test(String(v)) && String(v).length < 16) return `<c r="${ref}"${st}><v>${v}</v></c>`;
       return `<c r="${ref}"${st} t="inlineStr"><is><t xml:space="preserve">${xmlEsc(v)}</t></is></c>`;
@@ -1162,7 +1164,7 @@ window.HARTA_CONFIG.countries = [["IDN","Indonesia"],["AFG","Afghanistan"],["ALA
     files.unshift(
       { name: "[Content_Types].xml", text: `${H}<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>${ct.join("")}<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>` },
       { name: "_rels/.rels", text: `${H}<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>` },
-      { name: "xl/workbook.xml", text: `${H}<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><bookViews><workbookView activeTab="0"/></bookViews><sheets>${sh.join("")}</sheets></workbook>` },
+      { name: "xl/workbook.xml", text: `${H}<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><bookViews><workbookView activeTab="0"/></bookViews><sheets>${sh.join("")}</sheets><calcPr calcId="191029" fullCalcOnLoad="1"/></workbook>` },
       { name: "xl/_rels/workbook.xml.rels", text: `${H}<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${rels.join("")}<Relationship Id="rId${sheets.length + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>` },
       { name: "xl/styles.xml", text: XLSX_STYLES }
     );
@@ -1189,19 +1191,16 @@ window.HARTA_CONFIG.countries = [["IDN","Indonesia"],["AFG","Afghanistan"],["ALA
   }
 
   /* ---------------- Excel versi taxyapper: satu file, satu tab per kelompok harta ---------------- */
-  const TPL_ID_SHEET = "MULAI", TPL_OLD_ID = ["MULAI", "IDENTITAS"];
+  const TPL_ID_SHEET = "MULAI", TPL_OLD_ID = ["MULAI", "IDENTITAS"], TPL_SUM_SHEET = "RINGKASAN";
   /* Versi template Excel taxyapper. Naikkan TPL_VERSI dan tambahkan catatan bila tata letak berubah. */
-  const TPL_VERSI = "2";
+  const TPL_VERSI = "1.0";
   const TPL_LOG = [
-    { v: "2", tgl: "31-12-2026", isi: ["Tab pertama bernama MULAI dan memuat nomor versi template.", "Petunjuk kolom muncul saat sel dipilih.", "Negara boleh dikosongkan (dianggap Indonesia).", "Kendaraan atas nama sendiri: kolom kepemilikan, NIK, dan nama pemilik boleh dikosongkan, diisi otomatis dari tab MULAI."] },
-    { v: "1", tgl: "31-12-2026", isi: ["Versi pertama: tab IDENTITAS, tab 1 sampai 6 per jenis harta, daftar pilihan kode harta dan negara."] }
+    { v: "1.0", tgl: "31-12-2026", isi: ["Tab MULAI untuk NPWP, tahun pajak, nama, dan nomor versi template.", "Tab RINGKASAN: jumlah harta dan total nilai per jenis, terhitung otomatis, untuk mencocokkan dengan SPT.", "Tab 1 sampai 6 per jenis harta dengan dropdown jenis harta, negara, dan pilihan lain. Petunjuk kolom muncul saat sel dipilih.", "Negara boleh dikosongkan (dianggap Indonesia). Kendaraan atas nama sendiri: kepemilikan, NIK, dan nama pemilik diisi otomatis dari tab MULAI."] }
   ];
+  /* Excel uji coba sebelum rilis 1.0: tab IDENTITAS tanpa nomor, atau nomor "2" di tab MULAI */
+  const tplLabel = (v) => v === TPL_VERSI ? `v${v}` : "uji coba (sebelum v1.0)";
   const APP_LOG = [
-    { v: "v2.2", tgl: "31-12-2026", isi: "Keterangan keamanan data, tombol hapus data dari perangkat, dan penghitung kunjungan tanpa cookie." },
-    { v: "v2.1", tgl: "31-12-2026", isi: "Nama Excel versi taxyapper, simpan ke Excel versi taxyapper atau versi DJP, tab Update Template, template Excel v2." },
-    { v: "v2.0", tgl: "31-12-2026", isi: "Tampilan disamakan dengan generator PPh 21, Excel satu file banyak tab, tab Hubungi saya." },
-    { v: "v1.1", tgl: "14-12-2026", isi: "Impor langsung hasil Ekspor tabel Coretax." },
-    { v: "v1.0", tgl: "14-12-2026", isi: "Rilis pertama: formulir 6 jenis harta, impor Excel/XML, unduh XML." }
+    { v: "v1.0", tgl: "31-12-2026", isi: "Rilis pertama di xmlhartaop.taxyapper.my.id: formulir 6 jenis harta, impor Excel/XML dan hasil Ekspor Coretax, Excel versi taxyapper dan versi DJP, Update Template, keterangan keamanan data, dan tab Hubungi saya." }
   ];
   const sheetNameOf = (cat, i) => `${i + 1}. ${cat.short}`.slice(0, 31).replace(/[\\/?*[\]:]/g, "-");
   function catFromSheetName(name) {
@@ -1256,11 +1255,43 @@ window.HARTA_CONFIG.countries = [["IDN","Indonesia"],["AFG","Afghanistan"],["ALA
     ];
     steps.forEach((t, i) => { idRows[7 + i] = [{ v: t, s: i ? 9 : 6 }]; });
     idRows[16] = [{ v: "Tab dalam file ini:", s: 6 }];
-    CFG.categories.forEach((c, i) => { idRows[17 + i] = [{ v: sheetNameOf(c, i), s: 6 }, { v: c.intro || c.label, s: 9 }]; });
-    idRows[24] = [{ v: "Alat bantu mandiri, bukan aplikasi resmi DJP. Periksa kembali data di Coretax sebelum SPT dikirim.", s: 2 }];
+    idRows[17] = [{ v: TPL_SUM_SHEET, s: 6 }, { v: "Jumlah harta dan total nilai per jenis, terhitung otomatis dari tab 1 sampai 6. Jangan diisi.", s: 9 }];
+    CFG.categories.forEach((c, i) => { idRows[18 + i] = [{ v: sheetNameOf(c, i), s: 6 }, { v: c.intro || c.label, s: 9 }]; });
+    idRows[25] = [{ v: "Alat bantu mandiri, bukan aplikasi resmi DJP. Periksa kembali data di Coretax sebelum SPT dikirim.", s: 2 }];
     sheets.push({ name: TPL_ID_SHEET, rows: idRows, cols: [{ w: 24 }, { w: 48 }, { w: 60 }], tab: KORAL,
-      merges: ["A2:C2", "A9:C9", "A10:C10", "A11:C11", "A12:C12", "A13:C13", "A14:C14", "A15:C15", ...CFG.categories.map((c, i) => `B${18 + i}:C${18 + i}`)],
+      merges: ["A2:C2", "A9:C9", "A10:C10", "A11:C11", "A12:C12", "A13:C13", "A14:C14", "A15:C15", "B18:C18", ...CFG.categories.map((c, i) => `B${19 + i}:C${19 + i}`)],
       heights: { 1: 48 } });
+    // tab RINGKASAN: rumus dari tab 1 sampai 6
+    {
+      const q = (n) => `'${n.replace(/'/g, "''")}'`;
+      const sum = [];
+      sum[0] = [{ v: "Ringkasan daftar harta", s: 1 }];
+      sum[1] = [{ v: "Terhitung otomatis dari tab 1 sampai 6. Jangan diisi. Pakai angka ini untuk mencocokkan jumlah dan total nilai harta di SPT setelah XML diunggah ke Coretax.", s: 9 }];
+      sum[3] = ["Jenis harta", "Tab", "Jumlah harta", "Total nilai per 31 Desember (Rp)", "Kolom yang dijumlahkan", "Total harga perolehan (Rp)"].map((v) => ({ v, s: 3 }));
+      let tN = 0, tV = 0, tP = 0;
+      CFG.categories.forEach((cat, i) => {
+        const sh = q(sheetNameOf(cat, i)), r = 5 + i, rows = (withData && src.data[cat.id]) || [];
+        const ci = (k) => cat.fields.findIndex((f) => f.key === k);
+        const vc = colName(ci(cat.valueKey)), vf = cat.fields[ci(cat.valueKey)];
+        const pk = ["CostOfAcquisition", "ReceivableValue"].find((k) => ci(k) >= 0);
+        const n = rows.length, val = rows.reduce((a, x) => a + (+x[cat.valueKey] || 0), 0), per = pk ? rows.reduce((a, x) => a + (+x[pk] || 0), 0) : 0;
+        tN += n; tV += val; tP += per;
+        sum[r - 1] = [
+          { v: cat.label, s: 6 }, { v: sheetNameOf(cat, i) },
+          { f: `COUNTA(${sh}!A4:A${MAXR + 3})`, v: withData ? n : "" },
+          { f: `SUM(${sh}!${vc}4:${vc}${MAXR + 3})`, v: withData ? val : "", s: 5 },
+          { v: vf.label.replace(/\s*\(Rp\)/, ""), s: 9 },
+          pk ? { f: `SUM(${sh}!${colName(ci(pk))}4:${colName(ci(pk))}${MAXR + 3})`, v: withData ? per : "", s: 5 } : { v: "–" }
+        ];
+      });
+      const L = 5 + CFG.categories.length - 1;
+      sum[L] = [{ v: "Total semua harta", s: 6 }, { v: "", s: 0 }, { f: `SUM(C5:C${L})`, v: withData ? tN : "", s: 10 }, { f: `SUM(D5:D${L})`, v: withData ? tV : "", s: 10 }, { v: "" }, { f: `SUM(F5:F${L})`, v: withData ? tP : "", s: 10 }];
+      sum[L + 2] = [{ v: "Catatan", s: 6 }];
+      sum[L + 3] = [{ v: "Jumlah harta dihitung dari baris yang kolom Jenis harta-nya terisi. Total nilai menjumlahkan kolom nilai per 31 Desember tiap jenis (Kas: saldo; Piutang: sisa piutang; Investasi: nilai per 31 Desember; harta lain: nilai saat ini). Total harga perolehan tidak ada untuk Kas; untuk Piutang dipakai nilai piutang awal.", s: 9 }];
+      sum[L + 4] = [{ v: "Bila angka di Coretax berbeda, periksa apakah ada harta yang belum diunggah atau terunggah dua kali.", s: 9 }];
+      sheets.push({ name: TPL_SUM_SHEET, rows: sum, cols: [{ w: 30 }, { w: 18 }, { w: 14 }, { w: 30 }, { w: 30 }, { w: 28 }], tab: "FFFFB59C",
+        merges: ["A2:F2", `A${L + 4}:F${L + 4}`, `A${L + 5}:F${L + 5}`], heights: { 1: 34, [L + 3]: 48 } });
+    }
     // satu tab per kelompok
     CFG.categories.forEach((cat, i) => {
       const codeList = addList("Kode " + cat.short, cat.codes.map((c) => `${c.code} – ${c.label}`));
@@ -1329,7 +1360,7 @@ window.HARTA_CONFIG.countries = [["IDN","Indonesia"],["AFG","Afghanistan"],["ALA
         if (!p.tin && (lab === "npwp" || lab === "nik" || lab === "niknpwp" || lab === "npwpwp" || lab === "tin")) p.tin = normalizeValue({ type: "tin" }, val.v, val.num);
         if (!p.year && (lab === "tahunpajak" || lab === "taxperiodyear" || lab === "taxyear")) p.year = normalizeValue({ type: "year" }, val.v, val.num);
         if (!p.name && (lab === "namawajibpajak" || lab === "namawp")) p.name = String(val.v).trim();
-        if (!p.versi && lab === "versitemplate") p.versi = digits(String(val.v).split(/[.,]/)[0]) || String(val.v).trim();
+        if (!p.versi && lab === "versitemplate") p.versi = String(val.v).trim().replace(/^v/i, "");
       }
     }
     return p;
@@ -1398,9 +1429,9 @@ window.HARTA_CONFIG.countries = [["IDN","Indonesia"],["AFG","Afghanistan"],["ALA
       const results = [];
       const idSheet = sheets.find((s) => TPL_OLD_ID.some((n) => norm(s.name) === norm(n)));
       const idProfile = idSheet ? detectProfile(idSheet.rows, 30) : null;
-      const tplVersi = idSheet ? (idProfile.versi || "1") : null;
+      const tplVersi = idSheet ? (idProfile.versi || "uji") : null;
       for (const sh of sheets) {
-        if (/^ref$/i.test(sh.name) || sh === idSheet) continue;
+        if (/^ref$/i.test(sh.name) || sh === idSheet || norm(sh.name) === norm(TPL_SUM_SHEET)) continue;
         const sc = forcedCat || (idSheet ? catFromSheetName(sh.name) : null);
         const res = importTable(sh.rows, sc ? { cat: sc } : {});
         if (res && res.rows.length) {
@@ -1682,7 +1713,7 @@ window.HARTA_CONFIG.countries = [["IDN","Indonesia"],["AFG","Afghanistan"],["ALA
       const bs = Array.from(document.querySelectorAll("#mainnav [data-view]")), i = bs.indexOf(document.activeElement); if (i < 0) return;
       const n = bs[(i + (e.key === "ArrowRight" ? 1 : bs.length - 1)) % bs.length]; n.focus(); showView(n.dataset.view, { noScroll: true });
     });
-    $("#sheetlist").innerHTML = `<span class="sheet ref">${TPL_ID_SHEET}</span>` + CFG.categories.map((c, i) => `<span class="sheet">${esc(sheetNameOf(c, i))}</span>`).join("");
+    $("#sheetlist").innerHTML = `<span class="sheet ref">${TPL_ID_SHEET}</span><span class="sheet ref">${TPL_SUM_SHEET}</span>` + CFG.categories.map((c, i) => `<span class="sheet">${esc(sheetNameOf(c, i))}</span>`).join("");
     $("#btn-tpl").onclick = () => download(templateBlob(false), `Excel versi taxyapper v${TPL_VERSI} - Daftar Harta SPT Tahunan OP.xlsx`);
     $("#btn-djp").onclick = () => djpDownload(false);
     $("#btn-djp-data").onclick = () => djpDownload(true);
@@ -1841,7 +1872,7 @@ window.HARTA_CONFIG.countries = [["IDN","Indonesia"],["AFG","Afghanistan"],["ALA
           ["tin", "year", "name"].forEach((k) => { if (!src.profile[k] && r.profile && r.profile[k]) src.profile[k] = r.profile[k]; });
         });
         const v = res[0].tplVersi, n = res.reduce((a, r) => a + r.rows.length, 0), cats = new Set(res.map((r) => r.cat.id)).size;
-        const asal = v ? `Excel versi taxyapper v${v}${v === TPL_VERSI ? " (sudah versi terbaru)" : ""}` : "Excel versi DJP / ekspor Coretax";
+        const asal = v ? `Excel versi taxyapper ${tplLabel(v)}${v === TPL_VERSI ? " (sudah versi terbaru)" : ""}` : "Excel versi DJP / ekspor Coretax";
         const i = UPD.push({ blob: templateBlob(true, src), name: tplName(src) }) - 1;
         html = `<li><span><b>${esc(f.name)}</b><small>${esc(asal)} → v${TPL_VERSI}. ${n} harta dari ${cats} jenis dipindahkan${src.profile.tin ? "" : ". NPWP belum ada, isi di tab MULAI"}.</small></span><button class="btn primary sm" data-upd="${i}">⬇ Unduh versi terbaru</button></li>`;
         download(UPD[i].blob, UPD[i].name);
@@ -1863,7 +1894,7 @@ window.HARTA_CONFIG.countries = [["IDN","Indonesia"],["AFG","Afghanistan"],["ALA
     if (!all.length) { $("#tpl-result").hidden = true; return; }
     applyImport(all, mode, log);
     const oldV = all.find((r) => r.tplVersi && r.tplVersi !== TPL_VERSI);
-    if (oldV) log("warn", `File ini Excel versi taxyapper v${esc(oldV.tplVersi)}. Datanya tetap terbaca. Untuk versi terbaru (v${TPL_VERSI}), buka tab <b>Update Template</b>.`);
+    if (oldV) log("warn", `File ini Excel versi taxyapper ${esc(tplLabel(oldV.tplVersi))}. Datanya tetap terbaca. Untuk versi terbaru (v${TPL_VERSI}), buka tab <b>Update Template</b>.`);
     const cats = [...new Set(all.map((r) => r.cat))];
     log("ok", `Terbaca <b>${cats.length}</b> jenis harta, jadi akan ada <b>${cats.length}</b> file XML. Unduh sekaligus di bawah, atau per jenis di bagian 3.`);
     if (validateProfile().tin || validateProfile().year) log("warn", "NPWP atau tahun pajak belum terisi di tab MULAI. Lengkapi di tab Generator, langkah 1, sebelum mengunduh XML.");
