@@ -14,12 +14,12 @@ Aplikasi web statis (1 file HTML, tanpa server, tanpa pustaka luar). Semua data 
 - Tab Hubungi saya memakai formulir Tally yang sama dengan Pemandu SPT OP (q5ba1O) dengan parameter `aplikasi=xmlharta`.
 
 ## Excel versi taxyapper (satu file, banyak tab)
-Tombol di kotak Excel (tab Generator) membuat file .xlsx berisi tab MULAI (NPWP, tahun pajak, nama, versi template), tab `1. Kas` sampai `6. Lainnya` (judul kolom berbahasa Indonesia, baris petunjuk, dropdown kode/negara/pilihan), dan tab REF tersembunyi. Saat diunggah, setiap tab yang terisi menjadi satu kelompok harta, sehingga menghasilkan satu XML per jenis. Tab dikenali dari namanya (hanya bila tab MULAI, atau IDENTITAS di versi 1, ada). Isian kosong: negara = Indonesia; kendaraan tanpa kepemilikan = atas nama sendiri, NIK/nama pemilik dari tab MULAI.
+Tombol di kotak Excel (tab Generator) membuat file .xlsx berisi tab MULAI (NPWP, tahun pajak, nama, versi template), tab RINGKASAN (rumus jumlah harta dan total nilai per jenis; dilewati saat impor), tab `1. Kas` sampai `6. Lainnya` (judul kolom berbahasa Indonesia, baris petunjuk, dropdown kode/negara/pilihan), dan tab REF tersembunyi. Saat diunggah, setiap tab yang terisi menjadi satu kelompok harta, sehingga menghasilkan satu XML per jenis. Tab dikenali dari namanya (hanya bila tab MULAI, atau IDENTITAS di versi 1, ada). Isian kosong: negara = Indonesia; kendaraan tanpa kepemilikan = atas nama sendiri, NIK/nama pemilik dari tab MULAI.
 
 ### Versi template & Update Template
-- Nomor versi ada di `TPL_VERSI` dan riwayatnya di `TPL_LOG` (app.js), ditulis ke sel B7 tab MULAI. File tanpa nomor versi (tab IDENTITAS) = v1.
+- Nomor versi ada di `TPL_VERSI` dan riwayatnya di `TPL_LOG` (app.js), ditulis sebagai teks ke sel B7 tab MULAI. Rilis pertama = 1.0. File uji coba sebelum rilis (tab IDENTITAS tanpa nomor, atau nomor "2") ditampilkan sebagai "uji coba (sebelum v1.0)" dan tetap bisa diperbarui.
 - Bila tata letak Excel diubah: naikkan `TPL_VERSI`, tambah catatan di `TPL_LOG`. Tab Update Template membaca file versi lama (atau Excel versi DJP / ekspor Coretax) lalu menulis ulang ke versi terbaru tanpa mengubah data di aplikasi.
-- Catatan versi aplikasi ada di `APP_LOG` (tombol kecil di bawah judul).
+- Catatan versi aplikasi ada di `APP_LOG` (tombol kecil di bawah judul). Rilis pertama di situs = v1.0 (31-12-2026).
 
 ### Simpan data
 Tombol Simpan data menawarkan Excel versi taxyapper, Excel versi DJP (tata letak template Coretax, satu file per jenis, .zip bila lebih dari satu), atau cadangan .json., judul kolom dari `label` di konfigurasi.
