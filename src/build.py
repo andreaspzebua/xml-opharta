@@ -8,7 +8,7 @@ b64 = lambda n: base64.b64encode(open(P(n), 'rb').read()).decode()
 args = [x for x in sys.argv[1:] if not x.startswith('--')]
 out = args[0] if args else P('dist', 'index.html')
 # --tanpa-csp: untuk pratinjau Artifact Claude (runtime pratinjau menyisipkan skripnya sendiri)
-CSP = '' if '--tanpa-csp' in sys.argv else '''<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://tally.so; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src data: https://fonts.gstatic.com; img-src data: https://tally.so; frame-src https://tally.so; connect-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'">'''
+CSP = '' if '--tanpa-csp' in sys.argv else '''<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://tally.so; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src data: https://fonts.gstatic.com; img-src data: https://tally.so https://taxyapper.goatcounter.com/count; frame-src https://tally.so; connect-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'">'''
 
 c = rd('config.js')
 countries = rd('countries.json') if os.path.exists(P('countries.json')) else open('/tmp/scr/countries.js').read()

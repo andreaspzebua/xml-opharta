@@ -2,7 +2,7 @@
 <div class="pita"><div class="wrap"><b>Data tetap di perangkat Anda.</b> File, NIK, dan nilai harta tidak diunggah ke internet.</div></div>
 <header class="wrap kepala">
   <h1>Generator XML Daftar Harta SPT Tahunan OP <span>by <a href="https://taxyapper.my.id" target="_blank" rel="noopener">taxyapper</a></span></h1>
-  <details class="verlog"><summary id="app-ver">v2.1</summary><dl id="app-log"></dl></details>
+  <details class="verlog"><summary id="app-ver">v2.2</summary><dl id="app-log"></dl></details>
   <p class="sub">Isi daftar harta lewat formulir atau satu file Excel versi taxyapper, lalu unduh XML yang siap diunggah ke Lampiran L-1 SPT Tahunan di Coretax.</p>
 </header>
 
@@ -145,10 +145,11 @@
     <details class="faq" id="keamanan">
       <summary>Keamanan data: apakah data saya diunggah?</summary>
       <ul>
-        <li><b>Tidak.</b> Aplikasi ini hanya satu halaman HTML. Isian formulir, file Excel, dan file XML yang Anda impor dibaca langsung oleh browser di perangkat Anda. XML dan Excel hasil unduhan juga dibuat di perangkat Anda. Tidak ada server yang menerima data.</li>
-        <li>Halaman ini memasang aturan keamanan browser (Content-Security-Policy) yang melarang halaman mengirim data ke alamat lain. Jadi browser sendiri yang memblokir pengiriman data, bukan sekadar janji.</li>
+        <li><b>Tidak.</b> Aplikasi ini hanya satu halaman HTML. Isian formulir, file Excel, dan file XML yang Anda impor dibaca langsung oleh browser di perangkat Anda. XML dan Excel hasil unduhan juga dibuat di perangkat Anda. Tidak ada server yang menerima data harta Anda.</li>
+        <li>Halaman ini memasang aturan keamanan browser (Content-Security-Policy) yang membatasi alamat yang boleh dihubungi halaman ini: hanya Google Fonts, formulir Tally, dan penghitung kunjungan GoatCounter. Hubungan ke alamat lain diblokir oleh browser.</li>
         <li>Supaya isian tidak hilang saat halaman tertutup, data disimpan di penyimpanan browser (localStorage) <b>di perangkat ini saja</b>. Di komputer bersama, misalnya di loket atau warnet, klik <b>Hapus data dari perangkat ini</b> di bagian 3 setelah selesai.</li>
         <li>Yang dimuat dari internet hanya huruf (Google Fonts) dan, bila tab <b>Hubungi saya</b> dibuka, formulir Tally. Keduanya tidak menerima data harta. Formulir Tally hanya mengirim apa yang Anda ketik di formulir itu.</li>
+        <li>Kunjungan ke halaman ini dihitung dengan <b>GoatCounter</b>, tanpa cookie. Aplikasi hanya mengirim nama halaman yang tetap, bukan isian, nama file, NIK, atau nilai harta. Seperti saat membuka situs lain, GoatCounter juga menerima alamat IP dan jenis browser Anda.</li>
         <li>Ingin membuktikan sendiri? Setelah halaman terbuka, matikan internet. Formulir, impor Excel, dan unduh XML tetap berjalan.</li>
         <li>File XML, Excel, dan cadangan hasil unduhan berisi NIK dan data harta Anda. Simpan di tempat aman dan jangan dibagikan sembarangan.</li>
       </ul>

@@ -406,6 +406,7 @@
     { v: "1", tgl: "31-12-2026", isi: ["Versi pertama: tab IDENTITAS, tab 1 sampai 6 per jenis harta, daftar pilihan kode harta dan negara."] }
   ];
   const APP_LOG = [
+    { v: "v2.2", tgl: "31-12-2026", isi: "Keterangan keamanan data, tombol hapus data dari perangkat, dan penghitung kunjungan tanpa cookie." },
     { v: "v2.1", tgl: "31-12-2026", isi: "Nama Excel versi taxyapper, simpan ke Excel versi taxyapper atau versi DJP, tab Update Template, template Excel v2." },
     { v: "v2.0", tgl: "31-12-2026", isi: "Tampilan disamakan dengan generator PPh 21, Excel satu file banyak tab, tab Hubungi saya." },
     { v: "v1.1", tgl: "14-12-2026", isi: "Impor langsung hasil Ekspor tabel Coretax." },
@@ -1106,6 +1107,15 @@
     showView((location.hash || "").slice(1), { noHash: true, noScroll: true });
     try { if (window.claude && typeof window.claude.use === "function") window.claude.use("downloads").then((d) => { hostDl = d || null; }, () => {}); } catch (e) { /* bukan di pratinjau */ }
   }
+  // Penghitung kunjungan GoatCounter tanpa cookie dan tanpa skrip luar.
+  // Hanya path tetap yang dikirim: tanpa isian, nama file, query, hash, atau referrer. Hanya berjalan di domain situs.
+  function hitungKunjungan() {
+    if (location.hostname !== "xmlhartaop.taxyapper.my.id" || window.top !== window.self) return;
+    const img = new Image(1, 1);
+    img.referrerPolicy = "no-referrer";
+    img.src = "https://taxyapper.goatcounter.com/count?p=%2Fxmlhartaop&t=Generator%20XML%20Harta" + (navigator.webdriver ? "&b=153" : "") + "&rnd=" + Math.random().toString(36).slice(2, 7);
+  }
   window.__hartaApp = { get state() { return state; }, buildXml: (id) => buildXml(catById(id)), importFile, templateBlob, showView, readXlsx, parseMoney, expandE };
   start();
+  hitungKunjungan();
 })();

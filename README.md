@@ -38,7 +38,8 @@ Yang bisa diubah: daftar kode harta (`codes`), urutan & nama tag XML (`fields[].
 Persis seperti contoh XML resmi: header UTF-8 standalone, akar `...Bulk` dengan `xmlns:xsi`, indentasi tab, baris CRLF, tag `Remarks` tidak ditulis bila kosong. Uji: mengimpor 6 contoh XML resmi lalu membangkitkan ulang menghasilkan file yang identik byte-per-byte.
 
 ## Keamanan data
-- index.html memasang Content-Security-Policy: hanya boleh memuat font (Google Fonts) dan formulir Tally; `connect-src 'self'` (hanya untuk harta-config.json di domain yang sama), `form-action 'none'`. Data tidak bisa dikirim ke alamat lain.
+- index.html memasang Content-Security-Policy: hanya boleh memuat font (Google Fonts), formulir Tally, dan penghitung kunjungan GoatCounter (`img-src https://taxyapper.goatcounter.com/count`); `connect-src 'self'` (hanya untuk harta-config.json di domain yang sama), `form-action 'none'`. Alamat lain diblokir browser.
+- Penghitung kunjungan: `hitungKunjungan()` di `src/app.js` mengirim satu gambar 1x1 ke taxyapper.goatcounter.com dengan path tetap `/xmlhartaop`, tanpa cookie, isian, nama file, query, hash, atau referrer. Hanya aktif di domain xmlhartaop.taxyapper.my.id, jadi pratinjau dan file lokal tidak terhitung. Bila domain berganti, ubah juga nama domain di fungsi itu.
 - Isian disimpan di localStorage browser (kunci `generator-xml-harta-v1`); tombol "Hapus data dari perangkat ini" di bagian 3 menghapusnya.
 - Pratinjau Artifact Claude dibangun dengan `python3 build.py <keluaran> --tanpa-csp` karena runtime pratinjau menyisipkan skripnya sendiri. File untuk situs selalu dibangun tanpa flag itu.
 
