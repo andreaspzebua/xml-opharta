@@ -37,5 +37,10 @@ Yang bisa diubah: daftar kode harta (`codes`), urutan & nama tag XML (`fields[].
 ## Format XML yang dihasilkan
 Persis seperti contoh XML resmi: header UTF-8 standalone, akar `...Bulk` dengan `xmlns:xsi`, indentasi tab, baris CRLF, tag `Remarks` tidak ditulis bila kosong. Uji: mengimpor 6 contoh XML resmi lalu membangkitkan ulang menghasilkan file yang identik byte-per-byte.
 
+## Keamanan data
+- index.html memasang Content-Security-Policy: hanya boleh memuat font (Google Fonts) dan formulir Tally; `connect-src 'self'` (hanya untuk harta-config.json di domain yang sama), `form-action 'none'`. Data tidak bisa dikirim ke alamat lain.
+- Isian disimpan di localStorage browser (kunci `generator-xml-harta-v1`); tombol "Hapus data dari perangkat ini" di bagian 3 menghapusnya.
+- Pratinjau Artifact Claude dibangun dengan `python3 build.py <keluaran> --tanpa-csp` karena runtime pratinjau menyisipkan skripnya sendiri. File untuk situs selalu dibangun tanpa flag itu.
+
 ## Font Satoshi untuk membangun ulang
 Berkas `Satoshi-Bold.woff2` dan `Satoshi-Black.woff2` tidak disimpan di repo publik ini karena alasan lisensi font. `index.html` tetap berjalan tanpa berkas itu. Sebelum menjalankan `build.py`, unduh Satoshi dari https://www.fontshare.com/fonts/satoshi lalu letakkan kedua berkas di `src/assets/`.
