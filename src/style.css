@@ -234,3 +234,10 @@ textarea.paste{min-height:180px;font-family:var(--mono);font-size:13px}
 .ke-impor .toolbar{margin:0}
 .ke-cara summary{cursor:pointer;font-weight:700}
 .ke-cara ul{margin:6px 0 0;padding-left:20px}
+
+/* keterangan keamanan */
+.rahasia{display:flex;gap:12px;align-items:center;background:var(--ok2);color:var(--ok);border-radius:12px;padding:11px 15px;margin-bottom:20px}
+.rahasia svg{flex:none}
+.rahasia p{margin:0;font-size:.95rem;line-height:1.4}
+.rahasia a{color:var(--ok)}
+.rahasia.info{background:var(--i2);color:var(--i)}

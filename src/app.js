@@ -766,6 +766,7 @@
     else if (!d.querySelector(`script[src="${w}"]`)) { const sc = d.createElement("script"); sc.src = w; sc.onload = v; sc.onerror = v; d.body.appendChild(sc); }
   }
   function showView(v, opts = {}) {
+    if (v === "keamanan") { showView("panduan", { noScroll: true }); const d = $("#keamanan"); d.open = true; setTimeout(() => d.scrollIntoView({ block: "start" }), 50); return; }
     if (v === "excel") { showView("generator", { noScroll: true }); setTimeout(() => $("#kotak-excel").scrollIntoView({ behavior: "smooth", block: "start" }), 50); return; }
     if (!VIEWS.includes(v)) v = "generator";
     document.querySelectorAll("[data-v]").forEach((el) => (el.hidden = el.id !== "v-" + v));
@@ -987,6 +988,17 @@
       const cats = CFG.categories.filter((c) => state.data[c.id].length);
       guardedDownload(cats, () => download(zip(cats.map((c) => ({ name: fileBase(c) + ".xml", text: buildXml(c) }))), `XML Daftar Harta - ${state.profile.tin} - ${state.profile.year}.zip`));
     };
+    $("#btn-wipe").onclick = async () => {
+      if (!(await confirmDlg("Hapus data dari perangkat ini?", "<p>Semua isian di aplikasi ini, termasuk NPWP dan daftar harta, akan dihapus dari browser perangkat ini. File yang sudah Anda unduh tidak ikut terhapus. Simpan dulu ke Excel atau cadangan bila masih diperlukan.</p>", "Hapus semua"))) return;
+      try { localStorage.removeItem(STORE_KEY); } catch (e) { /* abaikan */ }
+      state = { profile: { tin: "", year: String(new Date().getFullYear() - 1), name: "" }, data: {}, active: null };
+      ensureData(); renderAll(); toast("Data dihapus dari perangkat ini.");
+    };
+    document.addEventListener("click", (e) => {
+      const a = e.target.closest("[data-goto-sec]"); if (!a) return;
+      e.preventDefault(); showView("panduan", { noScroll: true });
+      const d = document.getElementById(a.dataset.gotoSec); if (d) { d.open = true; d.scrollIntoView({ behavior: "smooth", block: "start" }); }
+    });
     $("#btn-simpan").onclick = () => $("#dlg-simpan").showModal();
     $("#dlg-simpan").addEventListener("click", (e) => {
       const b = e.target.closest("[data-simpan]"); if (!b) return;

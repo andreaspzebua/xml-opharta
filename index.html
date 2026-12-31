@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://tally.so; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src data: https://fonts.gstatic.com; img-src data: https://tally.so; frame-src https://tally.so; connect-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'">
 <title>Generator XML Daftar Harta – SPT Tahunan OP (Coretax) · taxyapper</title>
 <meta name="description" content="Alat bantu gratis dari taxyapper untuk mengisi daftar harta Lampiran L-1 SPT Tahunan Orang Pribadi dan menghasilkan file XML yang siap diunggah ke Coretax. Bisa lewat formulir atau satu file Excel versi taxyapper.">
 <meta name="claude:search" content="Alat bantu taxyapper berbasis browser untuk mengisi daftar harta Lampiran L-1 SPT Tahunan Orang Pribadi dan membuat file XML impor Coretax. Menu Generator, Excel taxyapper (satu file Excel bertab per jenis harta, diunggah menjadi beberapa XML), Update Template, Panduan, dan Hubungi saya. Tampilan teal, koral, dan krem seperti taxyapper.my.id.">
@@ -255,10 +256,18 @@ textarea.paste{min-height:180px;font-family:var(--mono);font-size:13px}
 .ke-cara summary{cursor:pointer;font-weight:700}
 .ke-cara ul{margin:6px 0 0;padding-left:20px}
 
+/* keterangan keamanan */
+.rahasia{display:flex;gap:12px;align-items:center;background:var(--ok2);color:var(--ok);border-radius:12px;padding:11px 15px;margin-bottom:20px}
+.rahasia svg{flex:none}
+.rahasia p{margin:0;font-size:.95rem;line-height:1.4}
+.rahasia a{color:var(--ok)}
+.rahasia.info{background:var(--i2);color:var(--i)}
+
 </style>
 </head>
 <body>
-<div class="pita"><div class="wrap"><b>Data tetap di perangkat Anda.</b> Tidak ada NIK, NPWP, atau nilai harta yang dikirim ke internet.</div></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="gembok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol></svg>
+<div class="pita"><div class="wrap"><b>Data tetap di perangkat Anda.</b> File, NIK, dan nilai harta tidak diunggah ke internet.</div></div>
 <header class="wrap kepala">
   <h1>Generator XML Daftar Harta SPT Tahunan OP <span>by <a href="https://taxyapper.my.id" target="_blank" rel="noopener">taxyapper</a></span></h1>
   <details class="verlog"><summary id="app-ver">v2.1</summary><dl id="app-log"></dl></details>
@@ -274,6 +283,7 @@ textarea.paste{min-height:180px;font-family:var(--mono);font-size:13px}
 </nav>
 <div class="panel">
 <div id="v-generator" data-v>
+  <div class="rahasia"><svg width="26" height="26" aria-hidden="true"><use href="#gembok"/></svg><p><b>Data Anda tidak diunggah ke internet.</b> Excel dan XML dibaca dan dibuat langsung di browser ini. Tidak ada salinan yang tersimpan di server. Isian hanya disimpan di browser perangkat ini supaya tidak hilang saat halaman tertutup, dan bisa dihapus kapan saja lewat tombol <b>Hapus data dari perangkat ini</b>. <a href="#keamanan" data-goto-sec="keamanan">Selengkapnya</a></p></div>
   <section class="card" id="sec-profile">
     <h2><span class="step">1</span> Identitas Wajib Pajak</h2>
     <p class="sub">NPWP dan tahun pajak ini akan dipakai di semua file XML.</p>
@@ -367,6 +377,7 @@ textarea.paste{min-height:180px;font-family:var(--mono);font-size:13px}
       <span class="grow"></span>
       <button class="btn" id="btn-simpan">💾 Simpan data…</button>
       <button class="btn" id="btn-restore">↩ Buka cadangan</button>
+      <button class="btn danger" id="btn-wipe">🗑 Hapus data dari perangkat ini</button>
       <input type="file" id="file-restore" accept=".json,application/json" hidden>
     </div>
     </div>
@@ -375,6 +386,7 @@ textarea.paste{min-height:180px;font-family:var(--mono);font-size:13px}
 </div>
 
 <div id="v-update" data-v hidden>
+  <div class="rahasia"><svg width="26" height="26" aria-hidden="true"><use href="#gembok"/></svg><p><b>Data Anda tidak diunggah ke internet.</b> Excel dan XML dibaca dan dibuat langsung di browser ini. Tidak ada salinan yang tersimpan di server. File lama dibaca dan file baru dibuat di perangkat ini, tanpa mengubah data di aplikasi. <a href="#keamanan" data-goto-sec="keamanan">Selengkapnya</a></p></div>
   <section class="card">
     <h2>Update Template</h2>
     <p class="sub">Punya Excel versi taxyapper yang diunduh sebelum ada versi terbaru? Unggah di sini. Isinya dipindahkan ke template versi terbaru, lalu file baru langsung diunduh. Data di aplikasi tidak berubah.</p>
@@ -394,9 +406,21 @@ textarea.paste{min-height:180px;font-family:var(--mono);font-size:13px}
 </div>
 
 <div id="v-panduan" data-v hidden>
+  <div class="rahasia"><svg width="26" height="26" aria-hidden="true"><use href="#gembok"/></svg><p><b>Data Anda tidak diunggah ke internet.</b> Excel dan XML dibaca dan dibuat langsung di browser ini. Tidak ada salinan yang tersimpan di server. Isian hanya disimpan di browser perangkat ini supaya tidak hilang saat halaman tertutup, dan bisa dihapus kapan saja lewat tombol <b>Hapus data dari perangkat ini</b>. <a href="#keamanan" data-goto-sec="keamanan">Selengkapnya</a></p></div>
   <section class="card" id="sec-help">
     <p class="sub">Langkah memakai aplikasi ini dan mengunggah hasilnya ke Coretax.</p>
     <h2>Panduan singkat</h2>
+    <details class="faq" id="keamanan">
+      <summary>Keamanan data: apakah data saya diunggah?</summary>
+      <ul>
+        <li><b>Tidak.</b> Aplikasi ini hanya satu halaman HTML. Isian formulir, file Excel, dan file XML yang Anda impor dibaca langsung oleh browser di perangkat Anda. XML dan Excel hasil unduhan juga dibuat di perangkat Anda. Tidak ada server yang menerima data.</li>
+        <li>Halaman ini memasang aturan keamanan browser (Content-Security-Policy) yang melarang halaman mengirim data ke alamat lain. Jadi browser sendiri yang memblokir pengiriman data, bukan sekadar janji.</li>
+        <li>Supaya isian tidak hilang saat halaman tertutup, data disimpan di penyimpanan browser (localStorage) <b>di perangkat ini saja</b>. Di komputer bersama, misalnya di loket atau warnet, klik <b>Hapus data dari perangkat ini</b> di bagian 3 setelah selesai.</li>
+        <li>Yang dimuat dari internet hanya huruf (Google Fonts) dan, bila tab <b>Hubungi saya</b> dibuka, formulir Tally. Keduanya tidak menerima data harta. Formulir Tally hanya mengirim apa yang Anda ketik di formulir itu.</li>
+        <li>Ingin membuktikan sendiri? Setelah halaman terbuka, matikan internet. Formulir, impor Excel, dan unduh XML tetap berjalan.</li>
+        <li>File XML, Excel, dan cadangan hasil unduhan berisi NIK dan data harta Anda. Simpan di tempat aman dan jangan dibagikan sembarangan.</li>
+      </ul>
+    </details>
     <details class="faq" open>
       <summary>Cara mengunggah XML ke Coretax</summary>
       <ol>
@@ -440,6 +464,7 @@ textarea.paste{min-height:180px;font-family:var(--mono);font-size:13px}
 </div>
 
 <div id="v-kontak" data-v hidden>
+  <div class="rahasia info"><svg width="26" height="26" aria-hidden="true"><use href="#gembok"/></svg><p><b>Formulir di tab ini dikirim ke Tally.</b> Hanya yang Anda ketik di formulir yang terkirim, bukan data harta di aplikasi. Jangan menulis NIK, NPWP, atau rincian harta di formulir.</p></div>
   <section class="card kontak">
     <h2>Hubungi saya</h2>
     <div class="kt-grid">
@@ -1531,6 +1556,7 @@ window.HARTA_CONFIG.countries = [["IDN","Indonesia"],["AFG","Afghanistan"],["ALA
     else if (!d.querySelector(`script[src="${w}"]`)) { const sc = d.createElement("script"); sc.src = w; sc.onload = v; sc.onerror = v; d.body.appendChild(sc); }
   }
   function showView(v, opts = {}) {
+    if (v === "keamanan") { showView("panduan", { noScroll: true }); const d = $("#keamanan"); d.open = true; setTimeout(() => d.scrollIntoView({ block: "start" }), 50); return; }
     if (v === "excel") { showView("generator", { noScroll: true }); setTimeout(() => $("#kotak-excel").scrollIntoView({ behavior: "smooth", block: "start" }), 50); return; }
     if (!VIEWS.includes(v)) v = "generator";
     document.querySelectorAll("[data-v]").forEach((el) => (el.hidden = el.id !== "v-" + v));
@@ -1752,6 +1778,17 @@ window.HARTA_CONFIG.countries = [["IDN","Indonesia"],["AFG","Afghanistan"],["ALA
       const cats = CFG.categories.filter((c) => state.data[c.id].length);
       guardedDownload(cats, () => download(zip(cats.map((c) => ({ name: fileBase(c) + ".xml", text: buildXml(c) }))), `XML Daftar Harta - ${state.profile.tin} - ${state.profile.year}.zip`));
     };
+    $("#btn-wipe").onclick = async () => {
+      if (!(await confirmDlg("Hapus data dari perangkat ini?", "<p>Semua isian di aplikasi ini, termasuk NPWP dan daftar harta, akan dihapus dari browser perangkat ini. File yang sudah Anda unduh tidak ikut terhapus. Simpan dulu ke Excel atau cadangan bila masih diperlukan.</p>", "Hapus semua"))) return;
+      try { localStorage.removeItem(STORE_KEY); } catch (e) { /* abaikan */ }
+      state = { profile: { tin: "", year: String(new Date().getFullYear() - 1), name: "" }, data: {}, active: null };
+      ensureData(); renderAll(); toast("Data dihapus dari perangkat ini.");
+    };
+    document.addEventListener("click", (e) => {
+      const a = e.target.closest("[data-goto-sec]"); if (!a) return;
+      e.preventDefault(); showView("panduan", { noScroll: true });
+      const d = document.getElementById(a.dataset.gotoSec); if (d) { d.open = true; d.scrollIntoView({ behavior: "smooth", block: "start" }); }
+    });
     $("#btn-simpan").onclick = () => $("#dlg-simpan").showModal();
     $("#dlg-simpan").addEventListener("click", (e) => {
       const b = e.target.closest("[data-simpan]"); if (!b) return;

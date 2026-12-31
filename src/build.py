@@ -5,7 +5,10 @@ here = os.path.dirname(os.path.abspath(__file__))
 P = lambda *a: os.path.join(here, *a)
 rd = lambda n: open(P(n), encoding='utf-8').read()
 b64 = lambda n: base64.b64encode(open(P(n), 'rb').read()).decode()
-out = sys.argv[1] if len(sys.argv) > 1 else P('dist', 'index.html')
+args = [x for x in sys.argv[1:] if not x.startswith('--')]
+out = args[0] if args else P('dist', 'index.html')
+# --tanpa-csp: untuk pratinjau Artifact Claude (runtime pratinjau menyisipkan skripnya sendiri)
+CSP = '' if '--tanpa-csp' in sys.argv else '''<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://tally.so; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src data: https://fonts.gstatic.com; img-src data: https://tally.so; frame-src https://tally.so; connect-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'">'''
 
 c = rd('config.js')
 countries = rd('countries.json') if os.path.exists(P('countries.json')) else open('/tmp/scr/countries.js').read()
@@ -21,6 +24,7 @@ html = f'''<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+{CSP}
 <title>Generator XML Daftar Harta – SPT Tahunan OP (Coretax) · taxyapper</title>
 <meta name="description" content="Alat bantu gratis dari taxyapper untuk mengisi daftar harta Lampiran L-1 SPT Tahunan Orang Pribadi dan menghasilkan file XML yang siap diunggah ke Coretax. Bisa lewat formulir atau satu file Excel versi taxyapper.">
 <meta name="claude:search" content="Alat bantu taxyapper berbasis browser untuk mengisi daftar harta Lampiran L-1 SPT Tahunan Orang Pribadi dan membuat file XML impor Coretax. Menu Generator, Excel taxyapper (satu file Excel bertab per jenis harta, diunggah menjadi beberapa XML), Update Template, Panduan, dan Hubungi saya. Tampilan teal, koral, dan krem seperti taxyapper.my.id.">
